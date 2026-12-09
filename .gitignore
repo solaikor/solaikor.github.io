@@ -1,0 +1,5 @@
+scripts/
+DEPLOY_GITHUB_PAGES.md
+*.log
+.DS_Store
+Thumbs.db

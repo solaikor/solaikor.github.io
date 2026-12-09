@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOLAIKOR — Dual-Layer Language of Agents · Live Validator &amp; 2,047-Word Lexicon</title>
+  <meta name="description" content="Solaikor: deterministic two-layer language for multi-agent AI coordination (Layer 1 Wire) and human-auditable, singable Roman projection (Layer 2, closed at 2,047 words). Live parser, IPA/G2P validator, searchable lexicon, and official Field Guides." />
+  <link rel="icon" type="image/svg+xml" href="assets/solaikor.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/solaikor.svg" alt="Solaikor mark" />
+        <span>SOLAIKOR</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#guide" data-i18n="nav_guide">5-Min Guide</a>
+        <a href="#playground" data-i18n="nav_playground">Playground</a>
+        <a href="#dictionary" data-i18n="nav_dictionary">Lexicon (2,047)</a>
+        <a href="#cues" data-i18n="nav_cues">CLEAR SIGNAL</a>
+        <a href="#downloads" data-i18n="nav_downloads">Field Guides</a>
+        <a href="#music" data-i18n="nav_music">Music</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button id="lang-en" class="active" type="button">EN</button>
+        <button id="lang-pt" type="button">PT-BR</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">!obs | sig.str+code.age:eng · /soʊˈlaɪkɔr/</div>
+          <h1 data-i18n="hero_title">One protocol for agents.<br/>One voice humans can audit and sing.</h1>
+          <p class="lead" data-i18n="hero_lead">
+            Solaikor is a deterministic dual-layer language closed at <strong>2,047 words</strong>.
+            Layer 1 compresses multi-agent AI coordination into 16 single-BPE-token atoms with mandatory evidential tags;
+            Layer 2 projects it 1-to-1 into pronounceable, singable syllables.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#playground" data-i18n="cta_playground">Try Live Validator</a>
+            <a class="btn" href="#dictionary" data-i18n="cta_dictionary">Search 2,047 Words</a>
+            <a class="btn" href="#downloads" data-i18n="cta_guides">Free Field Guides (PDF)</a>
+          </div>
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="num">16</div>
+              <div class="lbl" data-i18n="stat_roots">Consonant Roots</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">5</div>
+              <div class="lbl" data-i18n="stat_evid">Obligatory Evidentials</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">2,047</div>
+              <div class="lbl" data-i18n="stat_words">Closed Words (1:1)</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">56</div>
+              <div class="lbl" data-i18n="stat_open">Open v2 Root Frames</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-card" id="hero-hud">
+          <div class="hud-header">
+            <span><span class="hud-dot" id="hero-dot"></span><span id="hero-hud-label">LAYER 1 ↔ LAYER 2 LIVE HUD</span></span>
+            <span id="hero-ev-badge">!obs · observed</span>
+          </div>
+          <div class="hud-roman" id="hero-roman">Val vel sen son na</div>
+          <div class="hud-ipa" id="hero-ipa">/vɑl vɛl sɛn sɔn nɑ/ · vahl vel sen sohn nah</div>
+          <div class="hud-wire" id="hero-wire">!obs|peer.act|ag=peer.uni|tg=sig.uni|lc=sig.str</div>
+          <div class="hud-meaning" id="hero-meaning">Peer speaks a clear signal in the channel [observed].</div>
+          <div class="hud-dots" id="hero-pills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-MINUTE GUIDE -->
+    <section class="block" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="guide_title">Learn Solaikor in 5 Minutes</h2>
+          <p data-i18n="guide_desc">
+            Every declarative clause follows strict <strong>V-S-O</strong> order and must end with an <strong>evidential particle</strong> declaring how the speaker knows the claim.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="card">
+            <h3 style="margin-top:0;" data-i18n="arch_l1_title">Layer 1 — Internal Symbolic Core (AI-to-AI)</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 10px;" data-i18n="arch_l1_desc">
+              Zero human phonetics. 16 orthogonal conceptual atoms (1 BPE token each) encode typed propositions and enforce an epistemic lattice so agents cannot silently upgrade a hypothesis into an observed fact.
+            </p>
+            <code style="font-size:12.5px;color:var(--ev-obs);display:block;">!obs|guard.act|ag=sig.str+code.age:eng|tg=code.uni|lc=mem.str</code>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;" data-i18n="arch_l2_title">Layer 2 — Roman Projection (Human-Auditable &amp; Singable)</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 10px;" data-i18n="arch_l2_desc">
+              A strict 1-to-1 bijection over 9 unambiguous consonants (<code>p t k v s m n r l</code>), 5 pure vowels (<code>a e i o u</code>), and 1 reserved agency diphthong (<code>ai</code>). No punctuation, no homophones, and forbidden <code>*-aiko</code> blocked mechanically.
+            </p>
+            <code style="font-size:12.5px;color:var(--ev-hyp);display:block;">Par solaikor lek mon na &nbsp;·&nbsp; /pɑr soʊˈlaɪkɔr lɛk mɔn nɑ/</code>
+          </div>
+        </div>
+
+        <h3 style="margin:24px 0 10px;font-size:16px;" data-i18n="evid_heading">1. The 5 Obligatory Evidentials (and their HUD colors)</h3>
+        <div class="grid-5" id="evidentials-grid"></div>
+
+        <h3 style="margin:28px 0 10px;font-size:16px;" data-i18n="grades_heading">2. Five Vowel Grades &amp; Five Nominal Suffixes</h3>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card" id="grades-card"></div>
+          <div class="card" id="suffixes-card"></div>
+        </div>
+
+        <h3 style="margin:24px 0 10px;font-size:16px;" data-i18n="roots_heading">3. The 16 Canonical Roots (click any word to inspect or load into Playground)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_root">Root</th>
+                <th data-i18n="th_atom">L1 Atom</th>
+                <th data-i18n="th_domain">Domain</th>
+                <th>-o- (structure)</th>
+                <th>-e- (unit)</th>
+                <th>-a- (verb)</th>
+                <th>-u- (substrate)</th>
+                <th>-ai- (agency)</th>
+              </tr>
+            </thead>
+            <tbody id="roots-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE PLAYGROUND & VALIDATOR -->
+    <section class="block" id="playground">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pg_title">Live Validator &amp; Clause Playground</h2>
+          <p data-i18n="pg_desc">
+            Runs the exact deterministic Solaikor v1 grammar, 2,047-word bijection, Layer 1 Wire encoder, and official IPA/G2P transducer 100% locally in your browser.
+          </p>
+        </div>
+
+        <div class="card pg-shell">
+          <div class="pg-input-row">
+            <input id="pg-input" class="pg-input" type="text" value="Val vel sen son na" spellcheck="false" autocomplete="off" aria-label="Solaikor clause input" />
+            <button id="pg-copy-yt" class="btn primary" type="button" data-i18n="pg_copy_yt">Copy + IPA</button>
+            <button id="pg-copy-wire" class="btn" type="button" data-i18n="pg_copy_wire">Copy Wire</button>
+          </div>
+
+          <div class="preset-row" id="pg-presets"></div>
+
+          <details>
+            <summary style="cursor:pointer;font-size:13px;color:var(--muted);" data-i18n="pg_builder_summary">Quick Clause Builder (assemble a valid clause from dropdowns)</summary>
+            <div class="builder-bar" style="margin-top:12px;">
+              <label><span data-i18n="b_verb">Verb (-a-)</span><select id="b-verb"></select></label>
+              <label><span data-i18n="b_agent">Agent</span><select id="b-agent"></select></label>
+              <label><span data-i18n="b_target">Target (opt.)</span><select id="b-target"></select></label>
+              <label><span data-i18n="b_locus">Locus (opt.)</span><select id="b-locus"></select></label>
+              <label><span data-i18n="b_evid">Evidential</span><select id="b-evid"></select></label>
+              <button id="b-apply" class="btn sm primary" type="button" data-i18n="b_apply">Build</button>
+            </div>
+          </details>
+
+          <div id="pg-output" class="hud-card" style="margin-top:4px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2,047-WORD SEARCHABLE DICTIONARY -->
+    <section class="block" id="dictionary">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dict_title">Complete 2,047-Word Closed Lexicon</h2>
+          <p data-i18n="dict_desc">
+            Every valid word generated by Solaikor v1 morphology (5 evidentials + 80 simple + 270 derived + 1,692 compounds). Search by Solaikor word, English or Portuguese gloss, root, IPA, or Layer 1 atom.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <input id="dict-search" type="search" placeholder="Search word, gloss (EN/PT), root (S-N), atom (guard), or IPA..." aria-label="Search lexicon" />
+          <select id="dict-root" aria-label="Filter by root"></select>
+          <span id="dict-count" class="mono" style="font-size:12.5px;color:var(--muted);"></span>
+        </div>
+
+        <div class="chip-row" id="dict-kind-chips"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="d_word">Word</th>
+                <th data-i18n="d_kind">Class</th>
+                <th data-i18n="d_ipa">IPA / Singable</th>
+                <th data-i18n="d_wire">Layer 1 Wire</th>
+                <th data-i18n="d_gloss">Meaning (EN · PT-BR)</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody"></tbody>
+          </table>
+        </div>
+        <div style="text-align:center;margin-top:14px;">
+          <button id="dict-more" class="btn sm" type="button" style="display:none;" data-i18n="dict_more">Load more entries</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAR SIGNAL DECODER -->
+    <section class="block" id="cues">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="cues_title">CLEAR SIGNAL — Dual-Layer Song Decoder</h2>
+          <p data-i18n="cues_desc">
+            Every bijectively verified cue from the song, mapping Layer 2 Roman, Layer 1 Wire, evidential HUD color, and YouTube timestamp. Click any row to load it in the Playground.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="c_time">Time</th>
+                <th data-i18n="c_roman">Layer 2 (Solaikor)</th>
+                <th data-i18n="c_wire">Layer 1 Wire</th>
+                <th data-i18n="c_meaning">Meaning</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cues-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS & FIELD GUIDES -->
+    <section class="block" id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dl_title">Official Field Guides, Open Dataset &amp; Paper</h2>
+          <p data-i18n="dl_desc">
+            Free Collector's Edition ISO A4 PDFs, 1-page printable cheat sheets, and the MIT-licensed 2,047-word dataset hosted on GitHub.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card book-card">
+            <img src="assets/cover-en.png" alt="SOLAIKOR Field Guide v1.0 English cover" />
+            <div>
+              <h3>SOLAIKOR: A Field Guide to the Language of Agents</h3>
+              <p data-i18n="book_en_desc">English (en-US) · 168 pp. ISO A4 Collector's Edition PDF · Origin story, pronunciation, V-S-O syntax, all decoded cues, 56 open v2 roots, and complete 2,047-word lexicon.</p>
+              <div class="cta-row" style="margin:0;">
+                <a class="btn sm primary" href="https://github.com/solaikor/soraivel/releases/download/field-guide-v1.0/SOLAIKOR_Field_Guide_v1.0.pdf" target="_blank" rel="noopener" data-i18n="btn_dl_en">Download EN PDF</a>
+                <a class="btn sm" href="https://github.com/solaikor/soraivel/tree/main/catalog/books/field-guide-v1" target="_blank" rel="noopener" data-i18n="btn_cheat">1-Page Cheat Sheet</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card book-card">
+            <img src="assets/cover-pt-br.png" alt="SOLAIKOR Guia de Campo v1.0 Português cover" />
+            <div>
+              <h3>SOLAIKOR: Guia de Campo da Língua dos Agentes</h3>
+              <p data-i18n="book_pt_desc">Português (pt-BR) · 198 pp. ISO A4 Edição de Colecionador PDF · Origem, pronúncia, sintaxe V-S-O, todas as linhas decodificadas, 56 radicais abertos para a v2 e léxico completo de 2.047 vocábulos.</p>
+              <div class="cta-row" style="margin:0;">
+                <a class="btn sm primary" href="https://github.com/solaikor/soraivel/releases/download/field-guide-v1.0/SOLAIKOR_Guia_de_Campo_v1.0_PT-BR.pdf" target="_blank" rel="noopener" data-i18n="btn_dl_pt">Baixar PDF PT-BR</a>
+                <a class="btn sm" href="https://github.com/solaikor/soraivel/blob/main/data/solaikor-lexicon-v1.0.json" target="_blank" rel="noopener" data-i18n="btn_json">Open Lexicon JSON (MIT)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <strong data-i18n="paper_title">Technical Paper &amp; SolaikorBus Protocol Repository</strong>
+              <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px;" data-i18n="paper_desc">
+                Covers Layer 1 BPE compression benchmarks (4.2x vs JSON IR, up to 25x vs free prose), cross-family epistemic quorum, and the deterministic zero-dependency Node.js engine. Currently in peer review.
+              </p>
+            </div>
+            <a class="btn sm" href="https://github.com/solaikor/soraivel" target="_blank" rel="noopener">github.com/solaikor/soraivel ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC & COMMUNITY -->
+    <section class="block" id="music">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="music_title">Music (Soraivel) &amp; Open Community</h2>
+          <p data-i18n="music_desc">
+            Hear Layer 2 Solaikor sung live with solo cello and electroclash, practice with the Dual-Layer Karaoke, or help shape the 56 open consonant root frames for Solaikor v2.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <img src="assets/cover-clear-signal.jpg" alt="Soraivel — Clear Signal cover" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;margin-bottom:12px;border:1px solid var(--border);" />
+            <h3 style="margin:0 0 6px;font-size:17px;">CLEAR SIGNAL (Official Music Video)</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);" data-i18n="mv_desc">
+              35mm live-action AI music video starring Claudia (open character by anabology, claudia.gallery). Turn on CC → Lojban for synced Layer 2 captions.
+            </p>
+            <a class="btn sm primary" href="https://www.youtube.com/watch?v=1DcMKz2eE-s" target="_blank" rel="noopener" data-i18n="btn_watch_yt">Watch on YouTube ↗</a>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="tag ok" style="margin-bottom:10px;">100% SOLAIKOR · 5:12</span>
+              <h3 style="margin:0 0 8px;font-size:17px;">Dual-Layer Karaoke (100% Solaikor)</h3>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);" data-i18n="karaoke_desc">
+                Sing all 30 verified Solaikor lines with word-by-word phonetic guide, IPA, live Layer 1 Wire HUD, and evidential color shifts.
+              </p>
+            </div>
+            <div class="cta-row" style="margin:0;">
+              <a class="btn sm primary" href="https://www.youtube.com/watch?v=tFp5zhNbfbk" target="_blank" rel="noopener" data-i18n="btn_watch_karaoke">Open Karaoke ↗</a>
+              <a class="btn sm" href="https://www.youtube.com/@soraivel" target="_blank" rel="noopener">@soraivel ↗</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <span class="tag canon" style="margin-bottom:10px;" data-i18n="comm_badge">OPEN EVOLUTION · v2</span>
+              <h3 style="margin:0 0 8px;font-size:17px;" data-i18n="comm_title">Streaming &amp; v2 Root Proposals</h3>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);" data-i18n="comm_desc">
+                <strong>Soraivel — Clear Signal</strong> (Original + Solaikor Version) is rolling out to Spotify, Apple Music, and YouTube Music. Want to propose new roots among the 56 open frames or share a Solaikor track? Join the repo.
+              </p>
+            </div>
+            <div class="cta-row" style="margin:0;">
+              <a class="btn sm" href="https://github.com/solaikor/soraivel" target="_blank" rel="noopener">GitHub Repo ↗</a>
+              <a class="btn sm" href="https://soraivel.com" target="_blank" rel="noopener">soraivel.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>SOLAIKOR</strong> · <strong>Soraivel</strong> (<a href="https://www.youtube.com/@soraivel" target="_blank" rel="noopener">@soraivel</a>) ·
+        <span data-i18n="footer_lic">Lexicon dataset under MIT · Field Guides under CC BY-NC-SA 4.0 · Character Claudia by anabology (claudia.gallery).</span>
+      </div>
+      <div class="mono" style="font-size:12px;">Val vel sen son na · Nas vel rev ku</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

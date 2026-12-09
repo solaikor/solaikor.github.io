@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gSol" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#14389C" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <clipPath id="hexClip">
+      <path d="M 221.36 52.00 Q 256.00 32.00 290.64 52.00 L 415.35 124.00 Q 449.99 144.00 449.99 184.00 L 449.99 328.00 Q 449.99 368.00 415.35 388.00 L 290.64 460.00 Q 256.00 480.00 221.36 460.00 L 96.65 388.00 Q 62.01 368.00 62.01 328.00 L 62.01 184.00 Q 62.01 144.00 96.65 124.00 Z" />
+    </clipPath>
+    
+    <!-- Continuous vertical origami accordion-fold gradients (NO horizontal equator seam!) -->
+    <linearGradient id="sh_gSol_wing_l" x1="0%" y1="45%" x2="100%" y2="55%">
+      <stop offset="0%" stop-color="#A4E8FF" />
+      <stop offset="58%" stop-color="#69CDEF" />
+      <stop offset="90%" stop-color="#66CBEC" />
+      <stop offset="100%" stop-color="#84D8F5" />
+    </linearGradient>
+    <linearGradient id="sh_gSol_in_l" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#84D8F5" />
+      <stop offset="32%" stop-color="#87DFFD" />
+      <stop offset="78%" stop-color="#1E7896" />
+      <stop offset="100%" stop-color="#1D7794" />
+    </linearGradient>
+    <linearGradient id="sh_gSol_in_r" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#1D7794" />
+      <stop offset="22%" stop-color="#1E7896" />
+      <stop offset="68%" stop-color="#76D6F6" />
+      <stop offset="100%" stop-color="#79D0ED" />
+    </linearGradient>
+    <linearGradient id="sh_gSol_wing_r" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#4FB8DC" />
+      <stop offset="42%" stop-color="#52BBDE" />
+      <stop offset="100%" stop-color="#8CE2FF" />
+    </linearGradient>
+    <!-- Gentle continuous vertical top-down paper illumination (no hard horizontal cut!) -->
+    <linearGradient id="sh_gSol_vlight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.10" />
+    </linearGradient>
+    <clipPath id="sh_gSol_clip">
+      <polygon points="256.00,149.50 302.97,238.32 256.00,362.50 209.03,238.32" />
+    </clipPath>
+    <filter id="sh_gSol_shadow" x="-25%" y="-15%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#080C18" flood-opacity="0.28" />
+    </filter>
+    <filter id="sh_gSol_grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.90" numOctaves="3" seed="17" result="noise" />
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+      <feComponentTransfer in="gray" result="soft">
+        <feFuncA type="linear" slope="0.08" />
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="soft" />
+    </filter>
+
+  </defs>
+  <path d="M 221.36 52.00 Q 256.00 32.00 290.64 52.00 L 415.35 124.00 Q 449.99 144.00 449.99 184.00 L 449.99 328.00 Q 449.99 368.00 415.35 388.00 L 290.64 460.00 Q 256.00 480.00 221.36 460.00 L 96.65 388.00 Q 62.01 368.00 62.01 328.00 L 62.01 184.00 Q 62.01 144.00 96.65 124.00 Z" fill="url(#gSol)" />
+  <g clip-path="url(#hexClip)">
+  
+  <path d="M 172 174 L 112 256 L 172 338" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 340 174 L 400 256 L 340 338" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- 100% Pure Vector 3D Folded-Paper Shikigami (4 continuous vertical pleats, ZERO raster) -->
+  <g filter="url(#sh_gSol_shadow)">
+    <g clip-path="url(#sh_gSol_clip)" filter="url(#sh_gSol_grain)">
+      <!-- 4 Continuous Full-Height Accordion Paper Pleats (top -> waist -> bottom) -->
+      <polygon points="256.00,149.50 209.03,238.32 256.00,362.50 232.70,238.32" fill="url(#sh_gSol_wing_l)" />
+      <polygon points="256.00,149.50 232.70,238.32 256.00,362.50 256.00,238.32" fill="url(#sh_gSol_in_l)" />
+      <polygon points="256.00,149.50 256.00,238.32 256.00,362.50 279.30,238.32" fill="url(#sh_gSol_in_r)" />
+      <polygon points="256.00,149.50 279.30,238.32 256.00,362.50 302.97,238.32" fill="url(#sh_gSol_wing_r)" />
+      <!-- Soft continuous overhead paper light falloff -->
+      <polygon points="256.00,149.50 302.97,238.32 256.00,362.50 209.03,238.32" fill="url(#sh_gSol_vlight)" />
+      <!-- Soft tactile paper ridge highlights (left & right accordion peaks) -->
+      <polyline points="256.00,149.50 232.70,238.32 256.00,362.50" fill="none" stroke="#95E0FA" stroke-width="1.2" stroke-opacity="0.52" stroke-linejoin="round" />
+      <polyline points="256.00,149.50 279.30,238.32 256.00,362.50" fill="none" stroke="#95E0FA" stroke-width="1.0" stroke-opacity="0.40" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  </g>
+</svg>
