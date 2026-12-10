@@ -97,10 +97,11 @@ const I18N = {
       "35mm live-action AI music video starring Claudia (open character by anabology, claudia.gallery). Turn on CC → Lojban for synced Layer 2 captions.",
     karaoke_desc:
       "Sing all 30 verified Solaikor lines with word-by-word phonetic guide, IPA, live Layer 1 Wire HUD, and evidential color shifts.",
-    comm_badge: "OPEN EVOLUTION · v2",
-    comm_title: "Streaming & v2 Root Proposals",
+    comm_badge: "NOW STREAMING · 2 TRACKS",
+    comm_title: "Stream CLEAR SIGNAL & Community",
     comm_desc:
-      "<strong>Soraivel — Clear Signal</strong> (Original + Solaikor Version) is rolling out to Spotify, Apple Music, and YouTube Music. Want to propose new roots among the 56 open frames or share a Solaikor track? Join the repo.",
+      "<strong>Soraivel — Clear Signal</strong> (Original + 100% Solaikor Version) is now live on Apple Music, Amazon Music, and YouTube Music (with Spotify pre-save). Share tracks, tools, or v2 ideas in GitHub Discussions.",
+    btn_all_platforms: "Spotify / All ↗",
     btn_watch_yt: "Watch on YouTube ↗",
     btn_watch_karaoke: "Open Karaoke ↗",
     footer_lic:
@@ -207,10 +208,11 @@ const I18N = {
       "Clipe musical 35mm com Claudia (personagem aberta de anabology, claudia.gallery). Ative CC → Lojban para acompanhar as legendas em Solaikor sincronizadas com o HUD.",
     karaoke_desc:
       "Cante todas as 30 linhas verificadas em Solaikor com guia fonético palavra por palavra, IPA, HUD Layer 1 ao vivo e cores evidenciais.",
-    comm_badge: "EVOLUÇÃO ABERTA · v2",
-    comm_title: "Streaming e Propostas de Radicais v2",
+    comm_badge: "NO AR EM STREAMING · 2 FAIXAS",
+    comm_title: "Ouça CLEAR SIGNAL e Comunidade",
     comm_desc:
-      "<strong>Soraivel — Clear Signal</strong> (Original + Solaikor Version) está chegando ao Spotify, Apple Music e YouTube Music. Quer sugerir novos radicais entre os 56 quadros abertos ou compartilhar sua música em Solaikor? Participe no repo.",
+      "<strong>Soraivel — Clear Signal</strong> (Original + Versão 100% Solaikor) já está no ar no Apple Music, Amazon Music e YouTube Music (com pré-save no Spotify). Compartilhe faixas, ferramentas ou ideias da v2 em Discussions.",
+    btn_all_platforms: "Spotify / Todas ↗",
     btn_watch_yt: "Assistir no YouTube ↗",
     btn_watch_karaoke: "Abrir Karaokê ↗",
     footer_lic:
