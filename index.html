@@ -108,6 +108,17 @@
           </div>
         </div>
 
+        <div class="card boundary-card" style="margin-bottom: 18px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15.5px;" data-i18n="arch_bound_title">Layer 1 vs. Layer 2 Boundary: ExternalRef &amp; Provenance (<code>$</code>)</h3>
+            <a class="btn sm" href="https://github.com/solaikor/soraivel/blob/main/CREATORS_GUIDE.md" target="_blank" rel="noopener" data-i18n="btn_creators_guide">Creator's &amp; HUD Guide ↗</a>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px;" data-i18n="arch_bound_desc">
+            Real-world names, file paths, URLs, and hashes never enter the closed 2,047-word Layer 2 grid. Instead, Layer 1 carries typed <strong>ExternalRef</strong> pointers (<code>@ent:</code>, <code>@file:</code>, <code>@uri:</code>, <code>@lit:</code>) and provenance anchors (<code>$</code>) in <code>IR \ IR_roman</code>. Notice the pacing asymmetry too: evidential tags <strong>lead</strong> on Layer 1 screens (<code>!obs|...</code>) while particles <strong>trail</strong> in Layer 2 vocals (<code>... na</code>).
+          </p>
+          <code style="font-size:12.5px;color:var(--ev-del);display:block;word-break:break-all;">!obs|guard.act|ag=sig.age|tg=@file:src%2Fmain.mjs|$@lit:sha256</code>
+        </div>
+
         <h3 style="margin:24px 0 10px;font-size:16px;" data-i18n="evid_heading">1. The 5 Obligatory Evidentials (and their HUD colors)</h3>
         <div class="grid-5" id="evidentials-grid"></div>
 
@@ -149,27 +160,64 @@
         </div>
 
         <div class="card pg-shell">
-          <div class="pg-input-row">
-            <input id="pg-input" class="pg-input" type="text" value="Val vel sen son na" spellcheck="false" autocomplete="off" aria-label="Solaikor clause input" />
-            <button id="pg-copy-yt" class="btn primary" type="button" data-i18n="pg_copy_yt">Copy + IPA</button>
-            <button id="pg-copy-wire" class="btn" type="button" data-i18n="pg_copy_wire">Copy Wire</button>
+          <div class="pg-mode-tabs" role="tablist" aria-label="Validator mode">
+            <button id="pg-tab-single" class="chip-btn active" type="button" role="tab" aria-selected="true" data-i18n="pg_tab_single">Single Clause</button>
+            <button id="pg-tab-batch" class="chip-btn" type="button" role="tab" aria-selected="false" data-i18n="pg_tab_batch">Full-Song / Batch Validator</button>
           </div>
 
-          <div class="preset-row" id="pg-presets"></div>
-
-          <details>
-            <summary style="cursor:pointer;font-size:13px;color:var(--muted);" data-i18n="pg_builder_summary">Quick Clause Builder (assemble a valid clause from dropdowns)</summary>
-            <div class="builder-bar" style="margin-top:12px;">
-              <label><span data-i18n="b_verb">Verb (-a-)</span><select id="b-verb"></select></label>
-              <label><span data-i18n="b_agent">Agent</span><select id="b-agent"></select></label>
-              <label><span data-i18n="b_target">Target (opt.)</span><select id="b-target"></select></label>
-              <label><span data-i18n="b_locus">Locus (opt.)</span><select id="b-locus"></select></label>
-              <label><span data-i18n="b_evid">Evidential</span><select id="b-evid"></select></label>
-              <button id="b-apply" class="btn sm primary" type="button" data-i18n="b_apply">Build</button>
+          <div id="pg-single-pane" class="pg-pane">
+            <div class="pg-input-row">
+              <input id="pg-input" class="pg-input" type="text" value="Val vel sen son na" spellcheck="false" autocomplete="off" aria-label="Solaikor clause input" />
+              <button id="pg-copy-yt" class="btn primary" type="button" data-i18n="pg_copy_yt">Copy + IPA</button>
+              <button id="pg-copy-wire" class="btn" type="button" data-i18n="pg_copy_wire">Copy Wire</button>
             </div>
-          </details>
 
-          <div id="pg-output" class="hud-card" style="margin-top:4px;"></div>
+            <div class="preset-row" id="pg-presets"></div>
+
+            <details>
+              <summary style="cursor:pointer;font-size:13px;color:var(--muted);" data-i18n="pg_builder_summary">Quick Clause Builder (assemble a valid clause from dropdowns)</summary>
+              <div class="builder-bar" style="margin-top:12px;">
+                <label><span data-i18n="b_verb">Verb (-a-)</span><select id="b-verb"></select></label>
+                <label><span data-i18n="b_agent">Agent</span><select id="b-agent"></select></label>
+                <label><span data-i18n="b_target">Target (opt.)</span><select id="b-target"></select></label>
+                <label><span data-i18n="b_locus">Locus (opt.)</span><select id="b-locus"></select></label>
+                <label><span data-i18n="b_evid">Evidential</span><select id="b-evid"></select></label>
+                <button id="b-apply" class="btn sm primary" type="button" data-i18n="b_apply">Build</button>
+              </div>
+            </details>
+
+            <div id="pg-output" class="hud-card" style="margin-top:4px;"></div>
+          </div>
+
+          <div id="pg-batch-pane" class="pg-pane" style="display:none;">
+            <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i18n="batch_desc">
+              Paste one Solaikor clause per line (optional <code>[Verse 1]</code> section headers and <code># comments</code> are supported). Validates every clause deterministically and exports a ready-to-paste Markdown table or <code>cues.json</code>.
+            </p>
+            <textarea id="pg-batch-input" class="pg-textarea" rows="8" spellcheck="false" aria-label="Full-song Solaikor batch input"></textarea>
+            <div class="batch-toolbar">
+              <div class="batch-actions">
+                <button id="batch-sample" class="btn sm" type="button" data-i18n="batch_sample">Load Sample</button>
+                <button id="batch-clear" class="btn sm" type="button" data-i18n="batch_clear">Clear</button>
+                <button id="batch-copy-md" class="btn sm primary" type="button" data-i18n="batch_copy_md">Copy Markdown Table</button>
+                <button id="batch-copy-json" class="btn sm" type="button" data-i18n="batch_copy_json">Copy cues.json</button>
+              </div>
+              <div id="batch-summary" class="batch-summary mono"></div>
+            </div>
+            <div class="table-wrap" id="batch-table-wrap" style="display:none;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th data-i18n="batch_th_sec">Section</th>
+                    <th data-i18n="c_roman">Layer 2 (Solaikor)</th>
+                    <th data-i18n="c_wire">Layer 1 Wire</th>
+                    <th data-i18n="batch_th_status">Status / Gloss</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -333,8 +381,9 @@
               </p>
             </div>
             <div class="cta-row" style="margin:0;">
+              <a class="btn sm primary" href="https://github.com/solaikor/soraivel/discussions" target="_blank" rel="noopener">Discussions ↗</a>
+              <a class="btn sm" href="https://github.com/solaikor/soraivel/blob/main/CREATORS_GUIDE.md" target="_blank" rel="noopener" data-i18n="btn_creators_guide">Creator's &amp; HUD Guide ↗</a>
               <a class="btn sm" href="https://github.com/solaikor/soraivel" target="_blank" rel="noopener">GitHub Repo ↗</a>
-              <a class="btn sm" href="https://soraivel.com" target="_blank" rel="noopener">soraivel.com ↗</a>
             </div>
           </div>
         </div>

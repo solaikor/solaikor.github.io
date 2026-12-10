@@ -194,4 +194,112 @@ export class SolaikorEngine {
       tokens: entries,
     };
   }
+
+  parseBatch(rawText) {
+    const lines = String(rawText || "").split(/\r?\n/);
+    const items = [];
+    let currentSection = "";
+    let clauseIndex = 0;
+    let validClauses = 0;
+    let invalidClauses = 0;
+    let totalWords = 0;
+
+    for (let i = 0; i < lines.length; i++) {
+      const trimmed = lines[i].trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+
+      const secMatch = trimmed.match(/^\[([^\]]+)\]$/);
+      if (secMatch) {
+        currentSection = secMatch[1].trim();
+        continue;
+      }
+
+      clauseIndex += 1;
+      const parsed = this.parseSentence(trimmed);
+      if (parsed.ok) {
+        validClauses += 1;
+        totalWords += parsed.tokens.length;
+      } else {
+        invalidClauses += 1;
+      }
+
+      items.push({
+        index: clauseIndex,
+        lineNo: i + 1,
+        section: currentSection,
+        raw: trimmed,
+        parsed,
+      });
+    }
+
+    return {
+      items,
+      totalClauses: items.length,
+      validClauses,
+      invalidClauses,
+      totalWords,
+      allValid: items.length > 0 && invalidClauses === 0,
+    };
+  }
+}
+
+export function formatBatchMarkdown(batch, lang = "en") {
+  const isPt = lang === "pt";
+  const header = isPt
+    ? "| # | Seção | Layer 2 (Solaikor) | Layer 1 Wire | IPA | Glosa literal |\n|---|---|---|---|---|---|"
+    : "| # | Section | Layer 2 (Solaikor) | Layer 1 Wire | IPA | Literal Gloss |\n|---|---|---|---|---|---|";
+  const rows = batch.items
+    .filter((it) => it.parsed.ok)
+    .map((it) => {
+      const p = it.parsed;
+      const gloss = isPt ? p.literalPt : p.literalEn;
+      const wireEsc = p.wire.replace(/\|/g, "&#124;");
+      return `| ${String(it.index).padStart(2, "0")} | ${it.section || "-"} | \`${p.canonicalRoman}\` | \`${wireEsc}\` | \`${p.ipa}\` | ${gloss} |`;
+    });
+  return [header, ...rows].join("\n");
+}
+
+const EVIDENCE_TAG_PT = Object.freeze({
+  observed: "observado",
+  inferred: "inferido",
+  hypothesis: "hipótese",
+  delegated: "delegado",
+  rejected: "rejeitado",
+});
+
+export function formatBatchCuesJson(batch) {
+  const validItems = batch.items.filter((it) => it.parsed.ok);
+  const cues = validItems.map((it, idx) => {
+    const p = it.parsed;
+    const start = idx * 4;
+    const end = start + 4;
+    const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}.00`;
+    const ptTag = EVIDENCE_TAG_PT[p.evidenceMode] || p.evidenceMode;
+    const meaningPt = p.literalPt.replace(/\[[^\]]+\]$/, `[${ptTag}]`);
+    return {
+      cue: idx + 1,
+      section: it.section || "Verse 1",
+      start,
+      end,
+      time_range: `${fmt(start)}-${fmt(end)}`,
+      vocal_mode: "SOLAIKOR",
+      evidence: p.evidenceMode,
+      lyric: p.canonicalRoman,
+      layer2_roman: p.canonicalRoman,
+      layer1_wire: p.wire,
+      meaning_en: p.literalEn,
+      meaning_pt: meaningPt,
+      bijection_verified: true,
+    };
+  });
+  return JSON.stringify(
+    {
+      track: "UNTITLED",
+      artist: "Community Creator",
+      license: "MIT",
+      cues,
+    },
+    null,
+    2
+  );
 }

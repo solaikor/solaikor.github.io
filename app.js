@@ -1,4 +1,4 @@
-import { EVIDENCE_COLORS, SolaikorEngine } from "./engine.js";
+import { EVIDENCE_COLORS, SolaikorEngine, formatBatchCuesJson, formatBatchMarkdown } from "./engine.js";
 
 const I18N = {
   en: {
@@ -27,6 +27,10 @@ const I18N = {
     arch_l2_title: "Layer 2 — Roman Projection (Human-Auditable & Singable)",
     arch_l2_desc:
       "A strict 1-to-1 bijection over 9 unambiguous consonants (<code>p t k v s m n r l</code>), 5 pure vowels (<code>a e i o u</code>), and 1 reserved agency diphthong (<code>ai</code>). No punctuation, no homophones, and forbidden <code>*-aiko</code> blocked mechanically.",
+    arch_bound_title: "Layer 1 vs. Layer 2 Boundary: ExternalRef &amp; Provenance (<code>$</code>)",
+    arch_bound_desc:
+      "Real-world names, file paths, URLs, and hashes never enter the closed 2,047-word Layer 2 grid. Instead, Layer 1 carries typed <strong>ExternalRef</strong> pointers (<code>@ent:</code>, <code>@file:</code>, <code>@uri:</code>, <code>@lit:</code>) and provenance anchors (<code>$</code>) in <code>IR \\ IR_roman</code>. Notice the pacing asymmetry too: evidential tags <strong>lead</strong> on Layer 1 screens (<code>!obs|...</code>) while particles <strong>trail</strong> in Layer 2 vocals (<code>... na</code>).",
+    btn_creators_guide: "Creator's & HUD Guide ↗",
     evid_heading: "1. The 5 Obligatory Evidentials (and their HUD colors)",
     grades_heading: "2. Five Vowel Grades & Five Nominal Suffixes",
     roots_heading: "3. The 16 Canonical Roots (click any word to inspect or load into Playground)",
@@ -36,9 +40,20 @@ const I18N = {
     pg_title: "Live Validator & Clause Playground",
     pg_desc:
       "Runs the exact deterministic Solaikor v1 grammar, 2,047-word bijection, Layer 1 Wire encoder, and official IPA/G2P transducer 100% locally in your browser.",
+    pg_tab_single: "Single Clause",
+    pg_tab_batch: "Full-Song / Batch Validator",
     pg_copy_yt: "Copy + IPA",
     pg_copy_wire: "Copy Wire",
     pg_builder_summary: "Quick Clause Builder (assemble a valid clause from dropdowns)",
+    batch_desc:
+      "Paste one Solaikor clause per line (optional <code>[Verse 1]</code> section headers and <code># comments</code> are supported). Validates every clause deterministically and exports a ready-to-paste Markdown table or <code>cues.json</code>.",
+    batch_sample: "Load Sample",
+    batch_clear: "Clear",
+    batch_copy_md: "Copy Markdown Table",
+    batch_copy_json: "Copy cues.json",
+    batch_th_sec: "Section",
+    batch_th_status: "Status / Gloss",
+    batch_ph: "[Verse 1]\nVal vel sen son ku\nVal vel sen son se\nVal vel sen son na",
     b_verb: "Verb (-a-)",
     b_agent: "Agent",
     b_target: "Target (opt.)",
@@ -122,6 +137,10 @@ const I18N = {
     arch_l2_title: "Camada 2 — Projeção Roman (Auditável e Cantável)",
     arch_l2_desc:
       "Bijeção estrita 1-para-1 sobre 9 consoantes sem ambiguidade (<code>p t k v s m n r l</code>), 5 vogais puras (<code>a e i o u</code>) e 1 ditongo de agência reservado (<code>ai</code>). Sem pontuação, sem homófonos e sequência <code>*-aiko</code> bloqueada mecanicamente.",
+    arch_bound_title: "Fronteira Camada 1 ↔ Camada 2: ExternalRef &amp; Proveniência (<code>$</code>)",
+    arch_bound_desc:
+      "Nomes externos, caminhos de arquivo, URLs e hashes nunca entram na grade fechada de 2.047 palavras da Camada 2. A Camada 1 carrega ponteiros <strong>ExternalRef</strong> tipados (<code>@ent:</code>, <code>@file:</code>, <code>@uri:</code>, <code>@lit:</code>) e âncoras de proveniência (<code>$</code>) em <code>IR \\ IR_roman</code>. Note também a assimetria de ritmo: o evidencial <strong>abre</strong> na tela em Camada 1 (<code>!obs|...</code>) enquanto a partícula <strong>fecha</strong> na voz em Camada 2 (<code>... na</code>).",
+    btn_creators_guide: "Guia de Criadores & HUD ↗",
     evid_heading: "1. Os 5 Evidenciais Obrigatórios (e suas cores no HUD)",
     grades_heading: "2. Cinco Graus Vocálicos e Cinco Sufixos Nominais",
     roots_heading: "3. Os 16 Radicais Canônicos (clique em qualquer palavra para testar no Validador)",
@@ -131,9 +150,20 @@ const I18N = {
     pg_title: "Validador & Playground ao Vivo",
     pg_desc:
       "Executa a gramática determinística oficial do Solaikor v1, bijeção dos 2.047 vocábulos, codificador Layer 1 Wire e transdutor IPA/G2P 100% local no seu navegador.",
+    pg_tab_single: "Cláusula Única",
+    pg_tab_batch: "Validador em Lote (Música Inteira)",
     pg_copy_yt: "Copiar + IPA",
     pg_copy_wire: "Copiar Wire",
     pg_builder_summary: "Construtor Rápido de Cláusulas (monte uma frase válida nos seletores)",
+    batch_desc:
+      "Cole uma cláusula Solaikor por linha (cabeçalhos opcionais como <code>[Verse 1]</code> e comentários com <code>#</code> são aceitos). Valida todas as cláusulas deterministicamente e exporta tabela Markdown ou <code>cues.json</code> prontos.",
+    batch_sample: "Carregar Exemplo",
+    batch_clear: "Limpar",
+    batch_copy_md: "Copiar Tabela Markdown",
+    batch_copy_json: "Copiar cues.json",
+    batch_th_sec: "Seção",
+    batch_th_status: "Status / Glosa",
+    batch_ph: "[Verse 1]\nVal vel sen son ku\nVal vel sen son se\nVal vel sen son na",
     b_verb: "Verbo (-a-)",
     b_agent: "Agente",
     b_target: "Alvo (opc.)",
@@ -231,11 +261,22 @@ const PG_PRESETS = [
   { text: "Par solaiko lek na", label: "Test E_FORBIDDEN_AIKO", bad: true },
 ];
 
+const BATCH_SAMPLE = [
+  "[Verse 1]",
+  "Val vel sen son ku",
+  "Sal sail sen son se",
+  "Par solaikor lek mon na",
+  "[Outro]",
+  "Val soraivel sen vel son ri",
+  "Nas vel mer na",
+].join("\n");
+
 let lang = localStorage.getItem("solaikor_lang") || "en";
 let engine = null;
 let siteData = null;
 let heroIdx = 0;
 let heroTimer = null;
+let pgMode = "single";
 let dictKind = "all";
 let dictLimit = 80;
 let filteredEntries = [];
@@ -283,6 +324,8 @@ function applyTranslations() {
     if (t[key]) el.innerHTML = t[key];
   });
   document.getElementById("dict-search").placeholder = t.search_ph;
+  const batchInput = document.getElementById("pg-batch-input");
+  if (batchInput) batchInput.placeholder = t.batch_ph;
   document.getElementById("lang-en").classList.toggle("active", lang === "en");
   document.getElementById("lang-pt").classList.toggle("active", lang === "pt");
 }
@@ -566,6 +609,123 @@ function initPlaygroundControls() {
     input.value = parts.join(" ");
     renderPlayground();
   });
+
+  // Single vs. Batch mode switcher
+  const tabSingle = document.getElementById("pg-tab-single");
+  const tabBatch = document.getElementById("pg-tab-batch");
+  const paneSingle = document.getElementById("pg-single-pane");
+  const paneBatch = document.getElementById("pg-batch-pane");
+  const batchInput = document.getElementById("pg-batch-input");
+
+  const setPgMode = (mode) => {
+    pgMode = mode;
+    const isBatch = mode === "batch";
+    tabSingle.classList.toggle("active", !isBatch);
+    tabBatch.classList.toggle("active", isBatch);
+    tabSingle.setAttribute("aria-selected", String(!isBatch));
+    tabBatch.setAttribute("aria-selected", String(isBatch));
+    paneSingle.style.display = isBatch ? "none" : "grid";
+    paneBatch.style.display = isBatch ? "grid" : "none";
+    if (isBatch) renderBatchValidator();
+  };
+
+  tabSingle.addEventListener("click", () => setPgMode("single"));
+  tabBatch.addEventListener("click", () => setPgMode("batch"));
+
+  batchInput.value = BATCH_SAMPLE;
+  batchInput.addEventListener("input", renderBatchValidator);
+
+  document.getElementById("batch-sample").addEventListener("click", () => {
+    batchInput.value = BATCH_SAMPLE;
+    renderBatchValidator();
+  });
+
+  document.getElementById("batch-clear").addEventListener("click", () => {
+    batchInput.value = "";
+    renderBatchValidator();
+    batchInput.focus();
+  });
+
+  document.getElementById("batch-copy-md").addEventListener("click", () => {
+    const batch = engine.parseBatch(batchInput.value);
+    if (batch.validClauses === 0) {
+      showToast(lang === "pt" ? "Nenhuma cláusula válida para exportar." : "No valid clauses to export.");
+      return;
+    }
+    copyText(formatBatchMarkdown(batch, lang));
+  });
+
+  document.getElementById("batch-copy-json").addEventListener("click", () => {
+    const batch = engine.parseBatch(batchInput.value);
+    if (batch.validClauses === 0) {
+      showToast(lang === "pt" ? "Nenhuma cláusula válida para exportar." : "No valid clauses to export.");
+      return;
+    }
+    copyText(formatBatchCuesJson(batch));
+  });
+
+  window.__setPgMode = setPgMode;
+}
+
+function renderBatchValidator() {
+  const batchInput = document.getElementById("pg-batch-input");
+  const summaryEl = document.getElementById("batch-summary");
+  const wrapEl = document.getElementById("batch-table-wrap");
+  const tbody = document.getElementById("batch-tbody");
+  if (!batchInput || !summaryEl || !wrapEl || !tbody) return;
+
+  const batch = engine.parseBatch(batchInput.value);
+  if (batch.totalClauses === 0) {
+    summaryEl.innerHTML = `<span class="tag">${lang === "pt" ? "0 cláusulas" : "0 clauses"}</span>`;
+    wrapEl.style.display = "none";
+    tbody.innerHTML = "";
+    return;
+  }
+
+  const badgeCls = batch.allValid ? "ok" : "err";
+  const summaryTxt =
+    lang === "pt"
+      ? `${batch.validClauses}/${batch.totalClauses} válidas · ${batch.totalWords} palavras · ${batch.invalidClauses} erro(s)`
+      : `${batch.validClauses}/${batch.totalClauses} valid · ${batch.totalWords} words · ${batch.invalidClauses} error(s)`;
+  summaryEl.innerHTML = `<span class="tag ${badgeCls}">${esc(summaryTxt)}</span>`;
+
+  wrapEl.style.display = "block";
+  tbody.innerHTML = batch.items
+    .map((it) => {
+      if (it.parsed.ok) {
+        const p = it.parsed;
+        return `<tr>
+          <td class="mono" style="color:var(--muted);">${String(it.index).padStart(2, "0")}</td>
+          <td style="color:var(--muted);font-size:12px;">${esc(it.section || "-")}</td>
+          <td>
+            <button type="button" class="word-btn" style="color:${p.evidenceColor};" data-batch-inspect="${esc(p.canonicalRoman)}">${esc(p.canonicalRoman)}</button>
+            <span class="word-sub mono">${esc(p.ipa)}</span>
+          </td>
+          <td class="mono" style="font-size:11.5px;color:${p.evidenceColor};">${esc(p.wire)}</td>
+          <td style="font-size:12.5px;">
+            <span class="tag ok" style="margin-right:6px;">${esc(p.evidential.w)} · ${esc(p.evidenceMode)}</span>
+            ${esc(lang === "pt" ? p.literalPt : p.literalEn)}
+          </td>
+        </tr>`;
+      }
+      const errMsg = lang === "pt" ? it.parsed.pt : it.parsed.en;
+      return `<tr>
+        <td class="mono" style="color:var(--ev-rej);">${String(it.index).padStart(2, "0")}</td>
+        <td style="color:var(--muted);font-size:12px;">L${it.lineNo}</td>
+        <td><code style="color:var(--ev-rej);">${esc(it.raw)}</code></td>
+        <td><span class="tag err">${esc(it.parsed.code)}</span></td>
+        <td style="font-size:12.5px;color:#ffb4ba;">${esc(errMsg)}</td>
+      </tr>`;
+    })
+    .join("");
+
+  tbody.querySelectorAll("[data-batch-inspect]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("pg-input").value = btn.dataset.batchInspect;
+      if (window.__setPgMode) window.__setPgMode("single");
+      renderPlayground();
+    });
+  });
 }
 
 function renderDictChips() {
@@ -683,6 +843,7 @@ function renderCues() {
   tbody.querySelectorAll("[data-load-cue]").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.getElementById("pg-input").value = btn.dataset.loadCue;
+      if (window.__setPgMode) window.__setPgMode("single");
       renderPlayground();
       document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
     });
@@ -694,6 +855,7 @@ function rerenderAll() {
   renderHeroHud(heroIdx);
   renderGuide();
   renderPlayground();
+  renderBatchValidator();
   initDictRootSelect();
   renderDictChips();
   filterAndRenderDict();
