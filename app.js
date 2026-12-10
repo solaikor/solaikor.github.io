@@ -41,12 +41,12 @@ const I18N = {
     pg_desc:
       "Runs the exact deterministic Solaikor v1 grammar, 2,047-word bijection, Layer 1 Wire encoder, and official IPA/G2P transducer 100% locally in your browser.",
     pg_tab_single: "Single Clause",
-    pg_tab_batch: "Full-Song / Batch Validator",
+    pg_tab_batch: "Batch Validator (Multi-Clause)",
     pg_copy_yt: "Copy + IPA",
     pg_copy_wire: "Copy Wire",
     pg_builder_summary: "Quick Clause Builder (assemble a valid clause from dropdowns)",
     batch_desc:
-      "Paste one Solaikor clause per line (optional <code>[Verse 1]</code> section headers and <code># comments</code> are supported). Validates every clause deterministically and exports a ready-to-paste Markdown table or <code>cues.json</code>.",
+      "Validate any multi-clause Solaikor text (agent logs, dialogues, essays, or full lyrics), one clause per line. Optional <code>[Section]</code> headers and <code># comments</code> are supported, with one-click Markdown table or <code>cues.json</code> export.",
     batch_sample: "Load Sample",
     batch_clear: "Clear",
     batch_copy_md: "Copy Markdown Table",
@@ -151,12 +151,12 @@ const I18N = {
     pg_desc:
       "Executa a gramática determinística oficial do Solaikor v1, bijeção dos 2.047 vocábulos, codificador Layer 1 Wire e transdutor IPA/G2P 100% local no seu navegador.",
     pg_tab_single: "Cláusula Única",
-    pg_tab_batch: "Validador em Lote (Música Inteira)",
+    pg_tab_batch: "Validador em Lote (Várias Cláusulas)",
     pg_copy_yt: "Copiar + IPA",
     pg_copy_wire: "Copiar Wire",
     pg_builder_summary: "Construtor Rápido de Cláusulas (monte uma frase válida nos seletores)",
     batch_desc:
-      "Cole uma cláusula Solaikor por linha (cabeçalhos opcionais como <code>[Verse 1]</code> e comentários com <code>#</code> são aceitos). Valida todas as cláusulas deterministicamente e exporta tabela Markdown ou <code>cues.json</code> prontos.",
+      "Valide qualquer texto multi-cláusula em Solaikor (logs de agentes, diálogos, ensaios ou letras completas), uma cláusula por linha. Cabeçalhos opcionais como <code>[Seção]</code> e comentários com <code>#</code> são aceitos, com exportação direta para tabela Markdown ou <code>cues.json</code>.",
     batch_sample: "Carregar Exemplo",
     batch_clear: "Limpar",
     batch_copy_md: "Copiar Tabela Markdown",

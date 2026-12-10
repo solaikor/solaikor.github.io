@@ -162,7 +162,7 @@
         <div class="card pg-shell">
           <div class="pg-mode-tabs" role="tablist" aria-label="Validator mode">
             <button id="pg-tab-single" class="chip-btn active" type="button" role="tab" aria-selected="true" data-i18n="pg_tab_single">Single Clause</button>
-            <button id="pg-tab-batch" class="chip-btn" type="button" role="tab" aria-selected="false" data-i18n="pg_tab_batch">Full-Song / Batch Validator</button>
+            <button id="pg-tab-batch" class="chip-btn" type="button" role="tab" aria-selected="false" data-i18n="pg_tab_batch">Batch Validator (Multi-Clause)</button>
           </div>
 
           <div id="pg-single-pane" class="pg-pane">
@@ -191,9 +191,9 @@
 
           <div id="pg-batch-pane" class="pg-pane" style="display:none;">
             <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i18n="batch_desc">
-              Paste one Solaikor clause per line (optional <code>[Verse 1]</code> section headers and <code># comments</code> are supported). Validates every clause deterministically and exports a ready-to-paste Markdown table or <code>cues.json</code>.
+              Validate any multi-clause Solaikor text (agent logs, dialogues, essays, or full lyrics) — one clause per line. Optional <code>[Section]</code> headers and <code># comments</code> are supported, with one-click Markdown table or <code>cues.json</code> export.
             </p>
-            <textarea id="pg-batch-input" class="pg-textarea" rows="8" spellcheck="false" aria-label="Full-song Solaikor batch input"></textarea>
+            <textarea id="pg-batch-input" class="pg-textarea" rows="8" spellcheck="false" aria-label="Multi-clause Solaikor batch input"></textarea>
             <div class="batch-toolbar">
               <div class="batch-actions">
                 <button id="batch-sample" class="btn sm" type="button" data-i18n="batch_sample">Load Sample</button>
