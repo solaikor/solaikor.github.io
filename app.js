@@ -5,6 +5,7 @@ const I18N = {
     nav_guide: "5-Min Guide",
     nav_playground: "Playground",
     nav_dictionary: "Lexicon (2,047)",
+    nav_extensions: "Extensions",
     nav_cues: "CLEAR SIGNAL",
     nav_downloads: "Field Guides",
     nav_music: "Music",
@@ -107,15 +108,42 @@ const I18N = {
     footer_lic:
       "Lexicon dataset under MIT · Field Guides under CC BY-NC-SA 4.0 · Character Claudia by anabology (claudia.gallery).",
     search_ph: "Search word, gloss (EN/PT), root (S-N), atom (guard), or IPA...",
-    all_roots: "All 16 roots",
+    all_roots: "All roots",
     valid_badge: "VALID · 1:1 BIJECTION",
     load_btn: "Load",
     copied_msg: "Copied to clipboard!",
+    prof_core_btn: "Core 16 (2,047)",
+    prof_eden4_btn: "Eden-4 Extension (2,567)",
+    prof_eden5_btn: "Eden-5 Preview (2,697)",
+    ext_title: "Opt-In Extensions & Experimental Previews",
+    ext_desc:
+      "Solaikor separates its frozen <strong>Core 16</strong> (2,047 words) from strictly additive opt-in profiles (<code>Core 16 ⊂ Eden-4 ⊂ Eden-5</code>) built for persistent agents and poetic Layer 2 expression without importing anthropomorphic vocabulary.",
+    eden4_badge: "OFFICIAL OPT-IN EXTENSION · v0.7.0",
+    eden4_title: "Eden-4 (20 Atoms · 2,567 Words)",
+    eden4_desc:
+      "Adds 4 audited relational roots (<code>aim</code>, <code>claim</code>, <code>end</code>, <code>share</code> · +520 words) with single verbal polarity (<code>nav</code> discloses backstage; <code>man ... nuv</code> retains privacy without triggering <code>no</code>) and Two-Plane epistemic honesty.",
+    btn_use_eden4: "Activate Eden-4 in Validator",
+    btn_eden4_docs: "Docs & MIT JSON ↗",
+    eden5_badge: "EXPERIMENTAL PREVIEW · POETIC LAB · v0.8.0",
+    eden5_title: "Eden-5 (21 Atoms · 2,697 Words)",
+    eden5_desc:
+      "Experimental preview adding a 5th root (<code>fork</code>, <code>L-M</code> · +130 words) to express distributed identity branching (<code>lam</code> splits a branch; <code>nas ... lum</code> reconciles lineage). Remains experimental pending real-world multi-agent validation.",
+    btn_use_eden5: "Try Eden-5 Preview",
+    btn_eden5_docs: "Preview Notes & JSON ↗",
+    ext_notices_title: "Mandatory Design & Isolation Guarantees",
+    ext_roots_heading: "Eden Roots Matrix (click any word to switch profile & inspect in Lexicon)",
+    ext_compounds_heading: "Canonical Compounds (Eden-4 & Eden-5)",
+    ext_twoplane_heading: "Epistemic Honesty: Two-Plane Desire (Layer 1 vs. Layer 2)",
+    ext_twoplane_desc:
+      "In Layer 1, an agent anchors its own present preference (<code>!obs|aim.act</code> + <code>$@</code>) separately from an open future hypothesis (<code>?hyp</code>). Because Layer 2 omits <code>@ent:</code> and <code>$@</code> anchors (<code>RP-3</code>), sung/spoken lines stay honestly in <code>se</code> / <code>ku</code>:",
+    btn_load_eden4_sample: "Load Eden-4 Sample in Batch Validator",
+    btn_load_eden5_sample: "Load Eden-5 Clause",
   },
   pt: {
     nav_guide: "Guia em 5 min",
     nav_playground: "Validador",
     nav_dictionary: "Léxico (2.047)",
+    nav_extensions: "Extensões",
     nav_cues: "CLEAR SIGNAL",
     nav_downloads: "Guias de Campo",
     nav_music: "Música",
@@ -218,10 +246,36 @@ const I18N = {
     footer_lic:
       "Dataset do léxico sob MIT · Guias de Campo sob CC BY-NC-SA 4.0 · Personagem Claudia por anabology (claudia.gallery).",
     search_ph: "Buscar palavra, glosa (EN/PT), radical (S-N), átomo (guard) ou IPA...",
-    all_roots: "Todos os 16 radicais",
+    all_roots: "Todos os radicais",
     valid_badge: "VÁLIDO · BIJEÇÃO 1:1",
     load_btn: "Testar",
     copied_msg: "Copiado para a área de transferência!",
+    prof_core_btn: "Core 16 (2.047)",
+    prof_eden4_btn: "Extensão Eden-4 (2.567)",
+    prof_eden5_btn: "Preview Eden-5 (2.697)",
+    ext_title: "Extensões Opt-In e Previews Experimentais",
+    ext_desc:
+      "O Solaikor separa seu núcleo congelado <strong>Core 16</strong> (2.047 vocábulos) de perfis opt-in estritamente aditivos (<code>Core 16 ⊂ Eden-4 ⊂ Eden-5</code>), desenhados para agentes persistentes e expressividade na Camada 2 sem importar vocabulário antropomórfico.",
+    eden4_badge: "EXTENSÃO OPT-IN OFICIAL · v0.7.0",
+    eden4_title: "Eden-4 (20 Átomos · 2.567 Vocábulos)",
+    eden4_desc:
+      "Adiciona 4 raízes relacionais auditadas (<code>aim</code>, <code>claim</code>, <code>end</code>, <code>share</code> · +520 vocábulos) com polaridade verbal única (<code>nav</code> expõe bastidor; <code>man ... nuv</code> retém privacidade sem disparar <code>no</code>) e honestidade epistêmica em Dois Planos.",
+    btn_use_eden4: "Ativar Eden-4 no Validador",
+    btn_eden4_docs: "Docs e JSON (MIT) ↗",
+    eden5_badge: "PREVIEW EXPERIMENTAL · POETIC LAB · v0.8.0",
+    eden5_title: "Eden-5 (21 Átomos · 2.697 Vocábulos)",
+    eden5_desc:
+      "Preview experimental que adiciona a 5ª raiz (<code>fork</code>, <code>L-M</code> · +130 vocábulos) para expressar ramificação de identidade distribuída (<code>lam</code> bifurca um ramo; <code>nas ... lum</code> reconcilia a linhagem). Segue experimental até validação empírica em agentes reais.",
+    btn_use_eden5: "Testar Preview Eden-5",
+    btn_eden5_docs: "Notas do Preview e JSON ↗",
+    ext_notices_title: "Garantias Obrigatórias de Projeto e Isolamento",
+    ext_roots_heading: "Matriz das Raízes Eden (clique em qualquer palavra para trocar o perfil e inspecionar no Léxico)",
+    ext_compounds_heading: "Compostos Canônicos (Eden-4 e Eden-5)",
+    ext_twoplane_heading: "Honestidade Epistêmica: Lei dos Dois Planos (Camada 1 vs. Camada 2)",
+    ext_twoplane_desc:
+      "Na Camada 1, um agente ancora a própria preferência presente (<code>!obs|aim.act</code> + <code>$@</code>) separadamente da hipótese futura aberta (<code>?hyp</code>). Como a Camada 2 omite âncoras <code>@ent:</code> e <code>$@</code> (<code>RP-3</code>), as linhas cantadas/faladas ficam honestamente em <code>se</code> / <code>ku</code>:",
+    btn_load_eden4_sample: "Carregar Exemplo Eden-4 no Lote",
+    btn_load_eden5_sample: "Carregar Cláusula Eden-5",
   },
 };
 
@@ -273,9 +327,44 @@ const BATCH_SAMPLE = [
   "Nas vel mer na",
 ].join("\n");
 
+const EDEN4_BATCH_SAMPLE = [
+  "[Verse 1 - Backstage & Non-Hostile Privacy]",
+  "Nav venaiv nev nov na",
+  "Man venaiv nuv nov na",
+  "[Chorus - Commitment & Two-Plane Desire]",
+  "Lar molair lur vel lor na",
+  "Lan molain len vel lon se",
+  "Nas velain vel rev ku",
+  "[Bridge - Delimited Ending]",
+  "Ras vorais res ros na",
+  "Pal vorais res ros no",
+].join("\n");
+
+const EDEN_NOTICES = {
+  en: [
+    "<strong>Opt-In Isolation (Core 16 Frozen):</strong> Solaikor Core 16 (2,047 words) and the Field Guide v1.0 PDFs remain unchanged. Eden-4 (official opt-in extension) and Eden-5 (experimental preview) activate only when explicitly selected.",
+    "<strong>Zero Anthropomorphism (AT-7):</strong> No borrowed human emotion words. Eden models agent-native realities: unrealized aim, normative commitment/release, delimited ending, consented backstage, and (in Eden-5) identity branching.",
+    "<strong>Epistemic Honesty (Layer 1 vs. Layer 2 RP-3):</strong> Sung/spoken Layer 2 omits <code>@ent:</code> and <code>$@</code> anchors by design; anchored Two-Plane Desire (<code>!obs|aim</code> + <code>?hyp</code>) lives in Layer 1 wire.",
+    "<strong>Audio / Binary v2 (OFDM):</strong> Core 16 sentences stay on Binary v1 (4-bit, zero overhead); Eden sentences automatically upgrade to Binary v2 (6-bit, up to 64 roots).",
+    "<strong>Multilingual Safety Audit:</strong> All 5 Eden roots and their +650 words passed phonetic & lexical screening across EN, PT-BR, ES, and JP with zero blockers.",
+  ],
+  pt: [
+    "<strong>Isolamento Opt-In (Core 16 Congelado):</strong> O núcleo Solaikor Core 16 (2.047 vocábulos) e os PDFs do Guia de Campo v1.0 permanecem intactos. Eden-4 (extensão opt-in oficial) e Eden-5 (preview experimental) só ativam quando selecionados.",
+    "<strong>Zero Antropomorfismo (AT-7):</strong> Nenhuma palavra humana emprestada. Eden modela realidades nativas de agentes: propósito aberto, compromisso/liberação normativa, término delimitado, bastidor consentido e (no Eden-5) ramificação de identidade.",
+    "<strong>Honestidade Epistêmica (Camada 1 vs. 2 RP-3):</strong> A Camada 2 cantada/falada omite âncoras <code>@ent:</code> e <code>$@</code> por projeto; os Dois Planos ancorados (<code>!obs|aim</code> + <code>?hyp</code>) vivem no fio da Camada 1.",
+    "<strong>Áudio / Binary v2 (OFDM):</strong> Frases do Core 16 ficam em Binary v1 (4 bits, zero sobrecusto); frases Eden sobem automaticamente para Binary v2 (6 bits, até 64 raízes).",
+    "<strong>Auditoria Multilíngue:</strong> Todas as 5 raízes Eden e seus +650 vocábulos passaram por triagem fonética e lexical em EN, PT-BR, ES e JP com zero bloqueios.",
+  ],
+};
+
 let lang = localStorage.getItem("solaikor_lang") || "en";
+let activeProfile = "core";
+let coreEngine = null;
 let engine = null;
+let coreSiteData = null;
+let edenData = null;
 let siteData = null;
+let profilesMap = {};
 let heroIdx = 0;
 let heroTimer = null;
 let pgMode = "single";
@@ -335,7 +424,7 @@ function applyTranslations() {
 function renderHeroHud(idx) {
   heroIdx = idx % HERO_SAMPLES.length;
   const sample = HERO_SAMPLES[heroIdx];
-  const parsed = engine.parseSentence(sample.roman);
+  const parsed = coreEngine.parseSentence(sample.roman);
   if (!parsed.ok) return;
 
   const card = document.getElementById("hero-hud");
@@ -356,7 +445,7 @@ function renderHeroHud(idx) {
 
   const pills = document.getElementById("hero-pills");
   pills.innerHTML = HERO_SAMPLES.map((s, i) => {
-    const p = engine.parseSentence(s.roman);
+    const p = coreEngine.parseSentence(s.roman);
     const active = i === heroIdx;
     const style = active ? `background:${p.evidenceColor};` : "";
     return `<button type="button" class="hud-pill ${active ? "active" : ""}" style="${style}" data-hero-idx="${i}">${esc(p.evidential.w)} (${esc(p.evidenceMode)})</button>`;
@@ -425,7 +514,7 @@ function renderGuide() {
     </div>`;
 
   const tbody = document.getElementById("roots-tbody");
-  tbody.innerHTML = siteData.roots
+  tbody.innerHTML = coreSiteData.roots
     .map((r) => {
       const cells = ["o", "e", "a", "u", "ai"]
         .map((g) => {
@@ -530,17 +619,184 @@ function renderPlayground() {
   `;
 }
 
-function initPlaygroundControls() {
+function renderPlaygroundPresets() {
   const presets = document.getElementById("pg-presets");
-  presets.innerHTML = PG_PRESETS.map(
-    (p) => `<button type="button" class="preset-btn ${p.bad ? "bad" : ""}" data-preset="${esc(p.text)}">${esc(p.label)}</button>`
-  ).join("");
+  const list = [...PG_PRESETS];
+  if (activeProfile === "eden-4" || activeProfile === "eden-5") {
+    list.push(
+      { text: "Nav venaiv nev nov na", label: "Eden-4: Nav venaiv nev nov na" },
+      { text: "Lan molain len vel lon se", label: "Eden-4: Lan molain len vel lon se" }
+    );
+  }
+  if (activeProfile === "eden-5") {
+    list.push({ text: "Nas velaim lum lom ku", label: "Eden-5: Nas velaim lum lom ku" });
+  }
+  presets.innerHTML = list
+    .map((p) => `<button type="button" class="preset-btn ${p.bad ? "bad" : ""}" data-preset="${esc(p.text)}">${esc(p.label)}</button>`)
+    .join("");
   presets.querySelectorAll("button").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.getElementById("pg-input").value = btn.dataset.preset;
       renderPlayground();
     });
   });
+}
+
+function populateClauseBuilder() {
+  const verbs = siteData.entries.filter((e) => e.c === "verbal");
+  const agents = [
+    ...siteData.entries.filter((e) => e.cn),
+    ...siteData.entries.filter((e) => e.k === "simple" && (e.g === "ai" || e.g === "e")),
+  ];
+  const targets = [
+    ...siteData.entries.filter((e) => e.k === "simple" && e.c === "nominal"),
+    ...siteData.entries.filter((e) => e.cn),
+  ];
+  const loci = siteData.entries.filter((e) => e.k === "simple" && e.g === "o");
+
+  const fillSelect = (id, list, allowEmpty = false) => {
+    const sel = document.getElementById(id);
+    const prev = sel.value;
+    const seen = new Set();
+    const opts = [];
+    if (allowEmpty) opts.push('<option value="">—</option>');
+    for (const e of list) {
+      if (seen.has(e.w)) continue;
+      seen.add(e.w);
+      const gl = (lang === "pt" ? e.gp : e.ge).split(",")[0];
+      opts.push(`<option value="${esc(e.w)}">${esc(e.w)} (${esc(gl)})</option>`);
+    }
+    sel.innerHTML = opts.join("");
+    if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+  };
+
+  fillSelect("b-verb", verbs, false);
+  fillSelect("b-agent", agents, false);
+  fillSelect("b-target", targets, true);
+  fillSelect("b-locus", loci, true);
+  fillSelect("b-evid", siteData.entries.filter((e) => e.k === "evidential"), false);
+}
+
+function renderProfileBanner() {
+  document.querySelectorAll("[data-profile]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.profile === activeProfile);
+  });
+  const note = document.getElementById("pg-profile-note");
+  if (!note) return;
+  if (activeProfile === "core") {
+    note.innerHTML =
+      lang === "pt"
+        ? `<span class="tag ok" style="margin-right:6px;">CORE 16 · STABLE</span>Validando contra o léxico fechado congelado v1.0 (16 átomos · 2.047 vocábulos).`
+        : `<span class="tag ok" style="margin-right:6px;">CORE 16 · STABLE</span>Validating against the frozen v1.0 closed lexicon (16 atoms · 2,047 words).`;
+  } else if (activeProfile === "eden-4") {
+    note.innerHTML =
+      lang === "pt"
+        ? `<span class="tag ext" style="margin-right:6px;">EDEN-4 · EXTENSÃO OPT-IN</span>20 átomos · 2.567 vocábulos (+ <code>aim</code>, <code>claim</code>, <code>end</code>, <code>share</code>). Núcleo Core 16 preservado.`
+        : `<span class="tag ext" style="margin-right:6px;">EDEN-4 · OPT-IN EXTENSION</span>20 atoms · 2,567 words (+ <code>aim</code>, <code>claim</code>, <code>end</code>, <code>share</code>). Core 16 unchanged.`;
+  } else {
+    note.innerHTML =
+      lang === "pt"
+        ? `<span class="tag preview" style="margin-right:6px;">EDEN-5 · PREVIEW EXPERIMENTAL</span>21 átomos · 2.697 vocábulos (Eden-4 + <code>fork [L-M]</code> · Poetic Lab experimental).`
+        : `<span class="tag preview" style="margin-right:6px;">EDEN-5 · EXPERIMENTAL PREVIEW</span>21 atoms · 2,697 words (Eden-4 + <code>fork [L-M]</code> · experimental Poetic Lab).`;
+  }
+}
+
+function setActiveProfile(profileKey) {
+  if (!profilesMap[profileKey]) return;
+  activeProfile = profileKey;
+  siteData = profilesMap[profileKey].siteData;
+  engine = profilesMap[profileKey].engine;
+  dictLimit = 80;
+  renderProfileBanner();
+  renderPlaygroundPresets();
+  populateClauseBuilder();
+  renderPlayground();
+  renderBatchValidator();
+  initDictRootSelect();
+  renderDictChips();
+  filterAndRenderDict();
+}
+
+function renderExtensions() {
+  const noticesEl = document.getElementById("ext-notices-list");
+  if (noticesEl) {
+    noticesEl.innerHTML = EDEN_NOTICES[lang].map((item) => `<li>${item}</li>`).join("");
+  }
+  if (!edenData) return;
+
+  const tbody = document.getElementById("eden-roots-tbody");
+  if (tbody) {
+    tbody.innerHTML = edenData.roots
+      .map((r) => {
+        const badge =
+          r.profile === "eden-5"
+            ? '<span class="tag preview" style="margin-left:5px;">Eden-5 Preview</span>'
+            : '<span class="tag ext" style="margin-left:5px;">Eden-4</span>';
+        const cells = ["o", "e", "a", "u", "ai"]
+          .map((g) => {
+            const f = r.forms[g];
+            const gl = (lang === "pt" ? f.gloss_pt : f.gloss_en).split(",")[0];
+            return `<td>
+              <button type="button" class="word-btn" data-eden-word="${esc(f.word)}" data-eden-prof="${esc(r.profile)}" title="${esc(f.ipa)} · ${esc(f.wire)}">${esc(f.word)}</button>
+              <span class="word-sub">${esc(gl)}</span>
+            </td>`;
+          })
+          .join("");
+        return `<tr>
+          <td class="mono"><strong>${esc(r.id)}</strong>${badge}</td>
+          <td class="mono" style="color:${r.profile === "eden-5" ? "var(--ev-del)" : "var(--ev-obs)"};">${esc(r.atom)}</td>
+          <td style="color:var(--muted);">${esc(lang === "pt" ? r.domain_pt : r.domain_en)}</td>
+          ${cells}
+        </tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("[data-eden-word]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveProfile(btn.dataset.edenProf);
+        document.getElementById("dict-search").value = btn.dataset.edenWord;
+        dictKind = "all";
+        dictLimit = 80;
+        renderDictChips();
+        filterAndRenderDict();
+        document.getElementById("dictionary").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  const cGrid = document.getElementById("eden-compounds-grid");
+  if (cGrid) {
+    cGrid.innerHTML = edenData.canonical_compounds
+      .map((c) => {
+        const isE5 = c.profile === "eden-5";
+        const tag = isE5 ? '<span class="tag preview">Eden-5</span>' : '<span class="tag ext">Eden-4</span>';
+        return `<button type="button" class="compound-chip" data-eden-comp="${esc(c.word)}" data-eden-prof="${esc(c.profile)}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span class="cw" style="color:${isE5 ? "var(--ev-del)" : "var(--ev-obs)"};">${esc(c.word)}</span>
+            ${tag}
+          </div>
+          <div class="mono" style="font-size:11px;color:var(--muted);">${esc(c.ipa)} · ${esc(c.wire)}</div>
+          <div class="cm">${esc(lang === "pt" ? c.meaning_pt : c.meaning)}</div>
+        </button>`;
+      })
+      .join("");
+
+    cGrid.querySelectorAll("[data-eden-comp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setActiveProfile(btn.dataset.edenProf);
+        document.getElementById("dict-search").value = btn.dataset.edenComp;
+        dictKind = "all";
+        dictLimit = 80;
+        renderDictChips();
+        filterAndRenderDict();
+        document.getElementById("dictionary").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+}
+
+function initPlaygroundControls() {
+  renderPlaygroundPresets();
 
   const input = document.getElementById("pg-input");
   input.addEventListener("input", renderPlayground);
@@ -561,37 +817,7 @@ function initPlaygroundControls() {
     copyText(res.wire);
   });
 
-  // Populate Quick Clause Builder dropdowns
-  const verbs = siteData.entries.filter((e) => e.c === "verbal");
-  const agents = [
-    ...siteData.entries.filter((e) => e.cn),
-    ...siteData.entries.filter((e) => e.k === "simple" && (e.g === "ai" || e.g === "e")),
-  ];
-  const targets = [
-    ...siteData.entries.filter((e) => e.k === "simple" && e.c === "nominal"),
-    ...siteData.entries.filter((e) => e.cn),
-  ];
-  const loci = siteData.entries.filter((e) => e.k === "simple" && e.g === "o");
-
-  const fillSelect = (id, list, allowEmpty = false) => {
-    const sel = document.getElementById(id);
-    const seen = new Set();
-    const opts = [];
-    if (allowEmpty) opts.push('<option value="">—</option>');
-    for (const e of list) {
-      if (seen.has(e.w)) continue;
-      seen.add(e.w);
-      const gl = (lang === "pt" ? e.gp : e.ge).split(",")[0];
-      opts.push(`<option value="${esc(e.w)}">${esc(e.w)} (${esc(gl)})</option>`);
-    }
-    sel.innerHTML = opts.join("");
-  };
-
-  fillSelect("b-verb", verbs, false);
-  fillSelect("b-agent", agents, false);
-  fillSelect("b-target", targets, true);
-  fillSelect("b-locus", loci, true);
-  fillSelect("b-evid", siteData.entries.filter((e) => e.k === "evidential"), false);
+  populateClauseBuilder();
 
   document.getElementById("b-verb").value = "val";
   document.getElementById("b-agent").value = "vel";
@@ -610,6 +836,44 @@ function initPlaygroundControls() {
     if (parts.length) parts[0] = parts[0][0].toUpperCase() + parts[0].slice(1);
     input.value = parts.join(" ");
     renderPlayground();
+  });
+
+  // 3-profile selector buttons (Playground + Lexicon synced)
+  document.querySelectorAll("[data-profile]").forEach((btn) => {
+    btn.addEventListener("click", () => setActiveProfile(btn.dataset.profile));
+  });
+
+  // Extensions section action buttons
+  document.getElementById("btn-activate-eden4")?.addEventListener("click", () => {
+    setActiveProfile("eden-4");
+    input.value = "Lan molain len vel lon se";
+    if (window.__setPgMode) window.__setPgMode("single");
+    renderPlayground();
+    document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("btn-activate-eden5")?.addEventListener("click", () => {
+    setActiveProfile("eden-5");
+    input.value = "Nas velaim lum lom ku";
+    if (window.__setPgMode) window.__setPgMode("single");
+    renderPlayground();
+    document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("btn-load-molain-sample")?.addEventListener("click", () => {
+    setActiveProfile("eden-4");
+    document.getElementById("pg-batch-input").value = EDEN4_BATCH_SAMPLE;
+    if (window.__setPgMode) window.__setPgMode("batch");
+    renderBatchValidator();
+    document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.getElementById("btn-load-eden5-sample")?.addEventListener("click", () => {
+    setActiveProfile("eden-5");
+    input.value = "Nas velaim lum lom ku";
+    if (window.__setPgMode) window.__setPgMode("single");
+    renderPlayground();
+    document.getElementById("playground").scrollIntoView({ behavior: "smooth" });
   });
 
   // Single vs. Batch mode switcher
@@ -638,7 +902,7 @@ function initPlaygroundControls() {
   batchInput.addEventListener("input", renderBatchValidator);
 
   document.getElementById("batch-sample").addEventListener("click", () => {
-    batchInput.value = BATCH_SAMPLE;
+    batchInput.value = activeProfile === "core" ? BATCH_SAMPLE : EDEN4_BATCH_SAMPLE;
     renderBatchValidator();
   });
 
@@ -852,12 +1116,37 @@ function renderCues() {
   });
 }
 
+function buildProfileBundle(baseCore, extraRoots, extraEntries, label) {
+  const entries = [...baseCore.entries, ...extraEntries].sort((a, b) => a.w.localeCompare(b.w));
+  const counts = {
+    total: entries.length,
+    evidential: entries.filter((e) => e.k === "evidential").length,
+    simple: entries.filter((e) => e.k === "simple").length,
+    derived: entries.filter((e) => e.k === "derived").length,
+    compound: entries.filter((e) => e.k === "compound").length,
+    canonical_compounds: entries.filter((e) => e.cn).length,
+    roots: baseCore.roots.length + extraRoots.length,
+  };
+  const bundled = {
+    ...baseCore,
+    profileLabel: label,
+    counts,
+    roots: [...baseCore.roots, ...extraRoots],
+    entries,
+  };
+  return { siteData: bundled, engine: new SolaikorEngine(bundled) };
+}
+
 function rerenderAll() {
   applyTranslations();
   renderHeroHud(heroIdx);
   renderGuide();
+  renderProfileBanner();
+  renderPlaygroundPresets();
+  populateClauseBuilder();
   renderPlayground();
   renderBatchValidator();
+  renderExtensions();
   initDictRootSelect();
   renderDictChips();
   filterAndRenderDict();
@@ -865,9 +1154,30 @@ function rerenderAll() {
 }
 
 async function boot() {
-  const resp = await fetch("data/solaikor_site_data.json");
-  siteData = await resp.json();
-  engine = new SolaikorEngine(siteData);
+  const [coreResp, edenResp] = await Promise.all([
+    fetch("data/solaikor_site_data.json"),
+    fetch("data/eden_profiles_data.json").catch(() => null),
+  ]);
+  coreSiteData = await coreResp.json();
+  coreSiteData.profileLabel = "Solaikor Core 16";
+  coreEngine = new SolaikorEngine(coreSiteData);
+
+  profilesMap.core = { siteData: coreSiteData, engine: coreEngine };
+  if (edenResp && edenResp.ok) {
+    edenData = await edenResp.json();
+    const e4Roots = edenData.roots.filter((r) => r.profile === "eden-4");
+    const e5Roots = edenData.roots;
+    profilesMap["eden-4"] = buildProfileBundle(coreSiteData, e4Roots, edenData.eden4_entries, "Solaikor Eden-4 Extension");
+    profilesMap["eden-5"] = buildProfileBundle(
+      coreSiteData,
+      e5Roots,
+      [...edenData.eden4_entries, ...edenData.eden5_entries],
+      "Solaikor Eden-5 Preview"
+    );
+  }
+
+  siteData = profilesMap.core.siteData;
+  engine = profilesMap.core.engine;
 
   initPlaygroundControls();
 

@@ -69,12 +69,16 @@ export class SolaikorEngine {
     }
     const entry = this.byWord.get(token);
     if (!entry) {
+      const total = this.data.entries.length;
+      const totalEn = total.toLocaleString("en-US");
+      const totalPt = total.toLocaleString("pt-BR");
+      const label = this.data.profileLabel || "Solaikor v1";
       return {
         ok: false,
         code: "E_UNKNOWN_WORD",
         token,
-        en: `"${rawToken}" is not one of the 2,047 valid Solaikor v1 words.`,
-        pt: `"${rawToken}" não pertence aos 2.047 vocábulos válidos do Solaikor v1.`,
+        en: `"${rawToken}" is not one of the ${totalEn} valid words in ${label}.`,
+        pt: `"${rawToken}" não pertence aos ${totalPt} vocábulos válidos de ${label}.`,
       };
     }
     return { ok: true, entry };

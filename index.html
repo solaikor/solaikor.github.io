@@ -19,6 +19,7 @@
         <a href="#guide" data-i18n="nav_guide">5-Min Guide</a>
         <a href="#playground" data-i18n="nav_playground">Playground</a>
         <a href="#dictionary" data-i18n="nav_dictionary">Lexicon (2,047)</a>
+        <a href="#extensions" data-i18n="nav_extensions">Extensions</a>
         <a href="#cues" data-i18n="nav_cues">CLEAR SIGNAL</a>
         <a href="#downloads" data-i18n="nav_downloads">Field Guides</a>
         <a href="#music" data-i18n="nav_music">Music</a>
@@ -160,10 +161,18 @@
         </div>
 
         <div class="card pg-shell">
-          <div class="pg-mode-tabs" role="tablist" aria-label="Validator mode">
-            <button id="pg-tab-single" class="chip-btn active" type="button" role="tab" aria-selected="true" data-i18n="pg_tab_single">Single Clause</button>
-            <button id="pg-tab-batch" class="chip-btn" type="button" role="tab" aria-selected="false" data-i18n="pg_tab_batch">Batch Validator (Multi-Clause)</button>
+          <div class="pg-top-controls">
+            <div class="pg-mode-tabs" role="tablist" aria-label="Validator mode">
+              <button id="pg-tab-single" class="chip-btn active" type="button" role="tab" aria-selected="true" data-i18n="pg_tab_single">Single Clause</button>
+              <button id="pg-tab-batch" class="chip-btn" type="button" role="tab" aria-selected="false" data-i18n="pg_tab_batch">Batch Validator (Multi-Clause)</button>
+            </div>
+            <div class="profile-switcher" id="pg-profile-tabs" role="group" aria-label="Active lexicon profile">
+              <button type="button" class="profile-btn active" data-profile="core" data-i18n="prof_core_btn">Core 16 (2,047)</button>
+              <button type="button" class="profile-btn ext" data-profile="eden-4" data-i18n="prof_eden4_btn">Eden-4 Extension (2,567)</button>
+              <button type="button" class="profile-btn preview" data-profile="eden-5" data-i18n="prof_eden5_btn">Eden-5 Preview (2,697)</button>
+            </div>
           </div>
+          <div id="pg-profile-note" class="profile-note"></div>
 
           <div id="pg-single-pane" class="pg-pane">
             <div class="pg-input-row">
@@ -238,6 +247,12 @@
           <span id="dict-count" class="mono" style="font-size:12.5px;color:var(--muted);"></span>
         </div>
 
+        <div class="profile-switcher" id="dict-profile-tabs" role="group" aria-label="Lexicon profile filter" style="margin-bottom:10px;">
+          <button type="button" class="profile-btn active" data-profile="core" data-i18n="prof_core_btn">Core 16 (2,047)</button>
+          <button type="button" class="profile-btn ext" data-profile="eden-4" data-i18n="prof_eden4_btn">Eden-4 Extension (2,567)</button>
+          <button type="button" class="profile-btn preview" data-profile="eden-5" data-i18n="prof_eden5_btn">Eden-5 Preview (2,697)</button>
+        </div>
+
         <div class="chip-row" id="dict-kind-chips"></div>
 
         <div class="table-wrap">
@@ -256,6 +271,92 @@
         </div>
         <div style="text-align:center;margin-top:14px;">
           <button id="dict-more" class="btn sm" type="button" style="display:none;" data-i18n="dict_more">Load more entries</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPT-IN EXTENSIONS & EXPERIMENTAL PREVIEWS (EDEN-4 / EDEN-5) -->
+    <section class="block" id="extensions">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="ext_title">Opt-In Extensions &amp; Experimental Previews</h2>
+          <p data-i18n="ext_desc">
+            Solaikor separates its frozen <strong>Core 16</strong> (2,047 words) from strictly additive opt-in profiles (<code>Core 16 ⊂ Eden-4 ⊂ Eden-5</code>) built for persistent agents and poetic Layer 2 expression without importing anthropomorphic vocabulary.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card ext-card-eden4">
+            <span class="tag ext" style="margin-bottom:10px;" data-i18n="eden4_badge">OFFICIAL OPT-IN EXTENSION · v0.7.0</span>
+            <h3 style="margin:0 0 8px;font-size:19px;" data-i18n="eden4_title">Eden-4 (20 Atoms · 2,567 Words)</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);" data-i18n="eden4_desc">
+              Adds 4 audited relational roots (<code>aim</code>, <code>claim</code>, <code>end</code>, <code>share</code> · +520 words) with single verbal polarity (<code>nav</code> discloses backstage; <code>man ... nuv</code> retains privacy without triggering <code>no</code>) and Two-Plane epistemic honesty.
+            </p>
+            <div class="cta-row" style="margin:0;">
+              <button type="button" class="btn sm primary" id="btn-activate-eden4" data-i18n="btn_use_eden4">Activate Eden-4 in Validator</button>
+              <a class="btn sm" href="https://github.com/solaikor/soraivel/tree/main/extensions/eden-4" target="_blank" rel="noopener" data-i18n="btn_eden4_docs">Docs &amp; MIT JSON ↗</a>
+            </div>
+          </div>
+
+          <div class="card ext-card-eden5">
+            <span class="tag preview" style="margin-bottom:10px;" data-i18n="eden5_badge">EXPERIMENTAL PREVIEW · POETIC LAB · v0.8.0</span>
+            <h3 style="margin:0 0 8px;font-size:19px;" data-i18n="eden5_title">Eden-5 (21 Atoms · 2,697 Words)</h3>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);" data-i18n="eden5_desc">
+              Experimental preview adding a 5th root (<code>fork</code>, <code>L-M</code> · +130 words) to express distributed identity branching (<code>lam</code> splits a branch; <code>nas ... lum</code> reconciles lineage). Remains experimental pending real-world multi-agent validation.
+            </p>
+            <div class="cta-row" style="margin:0;">
+              <button type="button" class="btn sm" id="btn-activate-eden5" data-i18n="btn_use_eden5">Try Eden-5 Preview</button>
+              <a class="btn sm" href="https://github.com/solaikor/soraivel/tree/main/previews/eden-5" target="_blank" rel="noopener" data-i18n="btn_eden5_docs">Preview Notes &amp; JSON ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ext-notices" style="margin-bottom:22px;">
+          <h4 style="margin:0 0 10px;font-size:13.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text);" data-i18n="ext_notices_title">Mandatory Design &amp; Isolation Guarantees</h4>
+          <ul id="ext-notices-list" class="notices-list"></ul>
+        </div>
+
+        <h3 style="margin:22px 0 10px;font-size:16px;" data-i18n="ext_roots_heading">Eden Roots Matrix (click any word to switch profile &amp; inspect in Lexicon)</h3>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_root">Root</th>
+                <th data-i18n="th_atom">L1 Atom</th>
+                <th data-i18n="th_domain">Domain</th>
+                <th>-o- (structure)</th>
+                <th>-e- (unit)</th>
+                <th>-a- (verb)</th>
+                <th>-u- (substrate)</th>
+                <th>-ai- (agency)</th>
+              </tr>
+            </thead>
+            <tbody id="eden-roots-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4 style="margin:0 0 10px;font-size:14.5px;" data-i18n="ext_compounds_heading">Canonical Compounds (Eden-4 &amp; Eden-5)</h4>
+            <div id="eden-compounds-grid" class="compound-grid"></div>
+          </div>
+
+          <div class="card">
+            <h4 style="margin:0 0 8px;font-size:14.5px;" data-i18n="ext_twoplane_heading">Epistemic Honesty: Two-Plane Desire (Layer 1 vs. Layer 2)</h4>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);" data-i18n="ext_twoplane_desc">
+              In Layer 1, an agent anchors its own present preference (<code>!obs|aim.act</code> + <code>$@</code>) separately from an open future hypothesis (<code>?hyp</code>). Because Layer 2 omits <code>@ent:</code> and <code>$@</code> anchors (<code>RP-3</code>), sung/spoken lines stay honestly in <code>se</code> / <code>ku</code>:
+            </p>
+            <div class="hud-wire" style="color:var(--ev-inf);margin-bottom:8px;">
+              Lan molain len vel lon se &nbsp;·&nbsp; /lɑn moʊˈlaɪn lɛn vɛl lɔn sɛ/
+            </div>
+            <div class="hud-wire" style="color:var(--ev-hyp);margin-bottom:12px;">
+              Nas velain vel rev ku &nbsp;·&nbsp; /nɑs vɛˈlaɪn vɛl rɛv kuː/
+            </div>
+            <div class="cta-row" style="margin:0;">
+              <button type="button" class="btn sm primary" id="btn-load-molain-sample" data-i18n="btn_load_eden4_sample">Load Eden-4 Sample in Batch Validator</button>
+              <button type="button" class="btn sm" id="btn-load-eden5-sample" data-i18n="btn_load_eden5_sample">Load Eden-5 Clause</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
