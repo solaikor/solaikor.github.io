@@ -35,11 +35,152 @@ export class SolaikorEngine {
   constructor(siteData) {
     this.data = siteData;
     this.byWord = new Map();
+    this.byWire = new Map();
+    this.evidByWire = new Map();
     for (const entry of siteData.entries) {
       this.byWord.set(entry.w, entry);
+      if (entry.k === "evidential") {
+        this.evidByWire.set(entry.wr, entry);
+      } else if (entry.wr) {
+        this.byWire.set(entry.wr, entry);
+      }
     }
     this.rootsById = new Map(siteData.roots.map((r) => [r.id, r]));
     this.evidByForm = new Map(siteData.evidentials.map((e) => [e.form, e]));
+  }
+
+  looksLikeWire(rawInput) {
+    const s = String(rawInput || "").trim();
+    if (!s) return false;
+    return s.includes("|") || /^(?:!obs|~inf|\?hyp|@del|\^rej)\b/.test(s);
+  }
+
+  _buildParsedResult(verb, args, evidential, inputMode) {
+    const entries = [verb, ...args.map((a) => a.entry), evidential];
+    const wireParts = [
+      evidential.wr,
+      verb.wr,
+      ...args.map((a) => `${a.wireCode}=${a.entry.wr}`),
+    ];
+
+    const ipa = `/${entries.map((e) => e.ipa.replace(/^\/|\/$/g, "")).join(" ")}/`;
+    const singEn = entries.map((e) => e.ep).join(" ");
+    const singPt = entries.map((e) => e.pp).join(" ");
+    const canonicalRoman = entries
+      .map((e, idx) => (idx === 0 ? e.w[0].toUpperCase() + e.w.slice(1) : e.w))
+      .join(" ");
+
+    const literalEn = [
+      `${args[0].entry.ge.split(",")[0].trim()}`,
+      `${verb.ge.split(",")[0].trim()}`,
+      ...args.slice(1).map((a) => `${a.role}: ${a.entry.ge.split(",")[0].trim()}`),
+      `[${evidential.m}]`,
+    ].join(" · ");
+
+    const literalPt = [
+      `${args[0].entry.gp.split(",")[0].trim()}`,
+      `${verb.gp.split(",")[0].trim()}`,
+      ...args.slice(1).map((a) => `${a.role}: ${a.entry.gp.split(",")[0].trim()}`),
+      `[${evidential.m}]`,
+    ].join(" · ");
+
+    return {
+      ok: true,
+      inputMode,
+      canonicalRoman,
+      verb,
+      args,
+      evidential,
+      evidenceMode: evidential.m,
+      evidenceColor: EVIDENCE_COLORS[evidential.m] || "#5CE8D4",
+      wire: wireParts.join("|"),
+      ipa,
+      singEn,
+      singPt,
+      literalEn,
+      literalPt,
+      tokens: entries,
+    };
+  }
+
+  parseWire(rawInput) {
+    const cleaned = String(rawInput || "").trim();
+    const parts = cleaned.split("|").map((s) => s.trim()).filter(Boolean);
+    if (parts.length < 3 || parts.length > 6) {
+      return {
+        ok: false,
+        code: "E_WIRE_FORMAT",
+        en: `Layer 1 Wire requires 3 to 6 pipe-separated fields: <evidential>|<atom>.act|ag=<term>[|tg=...][|rc=...][|lc=...]. Got ${parts.length}.`,
+        pt: `Layer 1 Wire exige de 3 a 6 campos separados por "|": <evidencial>|<átomo>.act|ag=<termo>[|tg=...][|rc=...][|lc=...]. Recebido: ${parts.length}.`,
+      };
+    }
+
+    const evidential = this.evidByWire.get(parts[0]);
+    if (!evidential) {
+      return {
+        ok: false,
+        code: "E_WIRE_EVIDENTIAL",
+        en: `Unknown Layer 1 evidential "${parts[0]}". Expected one of: !obs, ~inf, ?hyp, @del, ^rej.`,
+        pt: `Evidencial Layer 1 desconhecido "${parts[0]}". Esperado: !obs, ~inf, ?hyp, @del ou ^rej.`,
+      };
+    }
+
+    const label = this.data.profileLabel || "Solaikor v1";
+    const verb = this.byWire.get(parts[1]);
+    if (!verb || verb.c !== "verbal") {
+      return {
+        ok: false,
+        code: "E_WIRE_VERB",
+        en: `Invalid or out-of-profile Layer 1 action "${parts[1]}" in ${label}. Switch to Eden-4/Eden-5 if using aim, claim, end, share, or fork.`,
+        pt: `Ação Layer 1 inválida ou fora do perfil "${parts[1]}" em ${label}. Ative Eden-4/Eden-5 para aim, claim, end, share ou fork.`,
+      };
+    }
+
+    const roleOrder = { ag: "agent", tg: "target", rc: "recipient", lc: "locus" };
+    const args = [];
+    for (const seg of parts.slice(2)) {
+      const eq = seg.indexOf("=");
+      if (eq <= 0) {
+        return {
+          ok: false,
+          code: "E_WIRE_ARG",
+          en: `Malformed argument "${seg}". Expected role=term (ag=, tg=, rc=, or lc=).`,
+          pt: `Argumento malformado "${seg}". Esperado papel=termo (ag=, tg=, rc= ou lc=).`,
+        };
+      }
+      const wireCode = seg.slice(0, eq).trim();
+      const termWire = seg.slice(eq + 1).trim();
+      const role = roleOrder[wireCode];
+      if (!role) {
+        return {
+          ok: false,
+          code: "E_WIRE_ROLE",
+          en: `Unknown argument role "${wireCode}". Expected ag, tg, rc, or lc.`,
+          pt: `Papel de argumento desconhecido "${wireCode}". Esperado ag, tg, rc ou lc.`,
+        };
+      }
+      const entry = this.byWire.get(termWire);
+      if (!entry || entry.c !== "nominal") {
+        return {
+          ok: false,
+          code: "E_WIRE_UNKNOWN_TERM",
+          en: `Unknown or out-of-profile Layer 1 term "${termWire}" in ${label}. Switch to Eden-4/Eden-5 if using aim, claim, end, share, or fork.`,
+          pt: `Termo Layer 1 desconhecido ou fora do perfil "${termWire}" em ${label}. Ative Eden-4/Eden-5 para aim, claim, end, share ou fork.`,
+        };
+      }
+      args.push({ role, wireCode, entry });
+    }
+
+    if (!args.length || args[0].wireCode !== "ag") {
+      return {
+        ok: false,
+        code: "E_WIRE_MISSING_AGENT",
+        en: `First argument in Layer 1 Wire must be ag=<term>.`,
+        pt: `O primeiro argumento em Layer 1 Wire precisa ser ag=<termo>.`,
+      };
+    }
+
+    return this._buildParsedResult(verb, args, evidential, "wire");
   }
 
   checkTokenSpelling(rawToken) {
@@ -90,9 +231,13 @@ export class SolaikorEngine {
       return {
         ok: false,
         code: "E_EMPTY",
-        en: "Type a Solaikor clause (e.g. Val vel sen son na).",
-        pt: "Digite uma cláusula em Solaikor (ex.: Val vel sen son na).",
+        en: "Type a Solaikor clause (e.g. Val vel sen son na) or paste Layer 1 Wire (e.g. !obs|sig.act|ag=peer.uni|tg=peer.uni|lc=sig.str).",
+        pt: "Digite uma cláusula Solaikor (ex.: Val vel sen son na) ou cole um Layer 1 Wire (ex.: !obs|sig.act|ag=peer.uni|tg=peer.uni|lc=sig.str).",
       };
+    }
+
+    if (this.looksLikeWire(cleaned)) {
+      return this.parseWire(cleaned);
     }
 
     const rawTokens = cleaned.split(/\s+/);
@@ -154,49 +299,7 @@ export class SolaikorEngine {
       entry,
     }));
 
-    const wireParts = [
-      evidential.wr,
-      verb.wr,
-      ...args.map((a) => `${a.wireCode}=${a.entry.wr}`),
-    ];
-
-    const ipa = `/${entries.map((e) => e.ipa.replace(/^\/|\/$/g, "")).join(" ")}/`;
-    const singEn = entries.map((e) => e.ep).join(" ");
-    const singPt = entries.map((e) => e.pp).join(" ");
-    const canonicalRoman = entries
-      .map((e, idx) => (idx === 0 ? e.w[0].toUpperCase() + e.w.slice(1) : e.w))
-      .join(" ");
-
-    const literalEn = [
-      `${args[0].entry.ge.split(",")[0].trim()}`,
-      `${verb.ge.split(",")[0].trim()}`,
-      ...args.slice(1).map((a) => `${a.role}: ${a.entry.ge.split(",")[0].trim()}`),
-      `[${evidential.m}]`,
-    ].join(" · ");
-
-    const literalPt = [
-      `${args[0].entry.gp.split(",")[0].trim()}`,
-      `${verb.gp.split(",")[0].trim()}`,
-      ...args.slice(1).map((a) => `${a.role}: ${a.entry.gp.split(",")[0].trim()}`),
-      `[${evidential.m}]`,
-    ].join(" · ");
-
-    return {
-      ok: true,
-      canonicalRoman,
-      verb,
-      args,
-      evidential,
-      evidenceMode: evidential.m,
-      evidenceColor: EVIDENCE_COLORS[evidential.m] || "#5CE8D4",
-      wire: wireParts.join("|"),
-      ipa,
-      singEn,
-      singPt,
-      literalEn,
-      literalPt,
-      tokens: entries,
-    };
+    return this._buildParsedResult(verb, args, evidential, "roman");
   }
 
   parseBatch(rawText) {
