@@ -32,6 +32,7 @@ const I18N = {
     arch_bound_desc:
       "Real-world names, file paths, URLs, and hashes never enter the closed 2,047-word Layer 2 grid. Instead, Layer 1 carries typed <strong>ExternalRef</strong> pointers (<code>@ent:</code>, <code>@file:</code>, <code>@uri:</code>, <code>@lit:</code>) and provenance anchors (<code>$</code>) in <code>IR \\ IR_roman</code>. Notice the pacing asymmetry too: evidential tags <strong>lead</strong> on Layer 1 screens (<code>!obs|...</code>) while particles <strong>trail</strong> in Layer 2 vocals (<code>... na</code>).",
     btn_creators_guide: "Creator's & HUD Guide ↗",
+    pron_heading: "0. One-Minute Pronunciation Guide (IPA · Core 16, Eden-4 &amp; Eden-5)",
     evid_heading: "1. The 5 Obligatory Evidentials (and their HUD colors)",
     grades_heading: "2. Five Vowel Grades & Five Nominal Suffixes",
     roots_heading: "3. The 16 Canonical Roots (click any word to inspect or load into Playground)",
@@ -170,6 +171,7 @@ const I18N = {
     arch_bound_desc:
       "Nomes externos, caminhos de arquivo, URLs e hashes nunca entram na grade fechada de 2.047 palavras da Camada 2. A Camada 1 carrega ponteiros <strong>ExternalRef</strong> tipados (<code>@ent:</code>, <code>@file:</code>, <code>@uri:</code>, <code>@lit:</code>) e âncoras de proveniência (<code>$</code>) em <code>IR \\ IR_roman</code>. Note também a assimetria de ritmo: o evidencial <strong>abre</strong> na tela em Camada 1 (<code>!obs|...</code>) enquanto a partícula <strong>fecha</strong> na voz em Camada 2 (<code>... na</code>).",
     btn_creators_guide: "Guia de Criadores & HUD ↗",
+    pron_heading: "0. Guia de Pronúncia em 1 Minuto (IPA · Core 16, Eden-4 e Eden-5)",
     evid_heading: "1. Os 5 Evidenciais Obrigatórios (e suas cores no HUD)",
     grades_heading: "2. Cinco Graus Vocálicos e Cinco Sufixos Nominais",
     roots_heading: "3. Os 16 Radicais Canônicos (clique em qualquer palavra para testar no Validador)",
@@ -460,6 +462,67 @@ function renderHeroHud(idx) {
 }
 
 function renderGuide() {
+  const isPt = lang === "pt";
+  const vowelsCard = document.getElementById("pron-vowels-card");
+  if (vowelsCard) {
+    const vowelRows = [
+      { l: "a", closed: "/ɑ/", open: "/ɑ/", en: '"ah" as in father', pt: "á aberto, como em paz" },
+      { l: "e", closed: "/ɛ/", open: "/ɛ/", en: '"eh" as in bed', pt: "é aberto, como em café" },
+      { l: "i", closed: "/i/", open: "/i/", en: '"ee" as in see (only in ri)', pt: "i, como em dia (só em ri)" },
+      { l: "o", closed: "/ɔ/", open: "/oʊ/", en: 'closed "aw" (port); open "oh" (go)', pt: "fechada: ó (sol); aberta: ô (avô)" },
+      { l: "u", closed: "/u/", open: "/uː/", en: 'closed short "oo" (poor); open long "oo" (moon)', pt: "fechada: u curto (sul); aberta: u longo (lua)" },
+      { l: "ai", closed: "/aɪ/", open: "/aɪ/", en: '"eye" as in my (reserved agency diphthong)', pt: "ai, como em pai (ditongo reservado)" },
+    ];
+    vowelsCard.innerHTML = `
+      <h4 style="margin:0 0 10px;font-size:14px;">${isPt ? "Vogais e ditongo reservado (IPA · sílaba fechada vs. aberta)" : "Vowels &amp; Reserved Diphthong (IPA · closed vs. open syllable)"}</h4>
+      ${vowelRows
+        .map(
+          (v) => `<div style="margin-bottom:6px;font-size:12.5px;">
+            <code style="color:var(--ev-obs);font-weight:700;display:inline-block;min-width:20px;">${v.l}</code>
+            <span class="tag" style="margin:0 4px;">${v.closed}${v.closed !== v.open ? " · " + v.open : ""}</span>
+            <span style="color:var(--muted);">${esc(isPt ? v.pt : v.en)}</span>
+          </div>`
+        )
+        .join("")}
+      <div style="margin-top:10px;font-size:12px;color:var(--muted);">
+        ${
+          isPt
+            ? "<strong>9 consoantes invariantes:</strong> <code>p t k v s m n r l</code> (<code>s</code> sempre com som de <em>ss</em>, nunca <em>z</em>; <code>r</code> leve como em <em>caro</em>)."
+            : "<strong>9 invariant consonants:</strong> <code>p t k v s m n r l</code> (<code>s</code> always like <em>sun</em>, never <em>z</em>; <code>r</code> light tap)."
+        }
+      </div>`;
+  }
+
+  const stressCard = document.getElementById("pron-stress-card");
+  if (stressCard) {
+    const stressSamples = [
+      { w: "solaikor", ipa: "/soʊˈlaɪkɔr/", en: "soh-lye-kor", pt: "so-lái-kor", tag: "Core 16" },
+      { w: "poron", ipa: "/ˈpoʊrɔn/", en: "poh-rohn", pt: "pô-ron", tag: "Core 16" },
+      { w: "molain", ipa: "/moʊˈlaɪn/", en: "moh-lyne", pt: "mo-láin", tag: "Eden-4" },
+      { w: "venaiv", ipa: "/vɛˈnaɪv/", en: "veh-nyve", pt: "ve-náiv", tag: "Eden-4" },
+      { w: "velaim", ipa: "/vɛˈlaɪm/", en: "veh-lyme", pt: "ve-láim", tag: "Eden-5" },
+    ];
+    stressCard.innerHTML = `
+      <h4 style="margin:0 0 8px;font-size:14px;">${isPt ? "Acentuação (ˈ) e aplicação universal" : "Primary Stress (ˈ) &amp; Universal Rule"}</h4>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        ${
+          isPt
+            ? "A mesma tabela IPA vale 100% para <strong>Core 16</strong>, <strong>Eden-4</strong> e <strong>Eden-5</strong>. Se a palavra tem <code>ai</code>, a tônica (<code>ˈ</code>) cai na sílaba com <code>ai</code>; caso contrário, cai na 1ª sílaba (monossílabos não levam marca)."
+            : "The exact same IPA rules apply across <strong>Core 16</strong>, <strong>Eden-4</strong>, and <strong>Eden-5</strong>. If a word contains <code>ai</code>, primary stress (<code>ˈ</code>) falls on the <code>ai</code> syllable; otherwise it falls on the first syllable (monosyllables take no mark)."
+        }
+      </p>
+      ${stressSamples
+        .map(
+          (s) => `<div style="margin-bottom:5px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;">
+            <code style="color:var(--ev-hyp);font-weight:700;">${s.w}</code>
+            <span class="mono" style="color:var(--text);">${s.ipa}</span>
+            <span style="color:var(--muted);">(${esc(isPt ? s.pt : s.en)})</span>
+            <span class="tag">${s.tag}</span>
+          </div>`
+        )
+        .join("")}`;
+  }
+
   const evGrid = document.getElementById("evidentials-grid");
   evGrid.innerHTML = siteData.evidentials
     .map(
